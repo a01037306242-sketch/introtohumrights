@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학생자치권의 헌법적 검토 — 학생자치권의 도출과 제도적 보장을 중심으로</title>
+    
+    <!-- 대체 웹폰트 로드 (로컬 산돌고딕·송명 미설치 환경을 위한 학술 폴백 구성) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;300;400;700;900&family=Song+Myung&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & TYPOGRAPHY SYSTEM
+           Editorial, not Corporate — Pure White (#FFFFFF) & Pure Black (#000000)
+           ========================================================================== */
+        :root {
+            /* Color Tokens */
+            --bg-canvas: #FFFFFF;
+            --bg-subtle: #FAFAFA;
+            --text-primary: #000000;
+            --text-secondary: #555555;
+            --text-muted: #888888;
+            --border-strong: #000000;
+            --border-hairline: #E0E0E0;
+
+            /* Font Family Tokens (로컬 산돌고딕Neo1 · 송명 우선 적용, 웹폰트 폴백 명시) */
+            --font-sans-thin: 'Sandoll GothicNeo1', 'Sandoll GothicNeo', 'Noto Sans KR', sans-serif;
+            --font-sans-bold: 'Sandoll GothicNeo1', 'Sandoll GothicNeo', 'Noto Sans KR', sans-serif;
+            --font-sans-heavy: 'Sandoll GothicNeo1', 'Sandoll GothicNeo', 'Noto Sans KR', sans-serif;
+            --font-serif-kr: 'Song Myung', 'Batang', serif;
+            --font-serif-en: 'Times New Roman', Times, serif;
+
+            /* Layout & Spacing Tokens */
+            --content-max-width: 740px;
+            --wide-max-width: 1080px;
+            --header-height: 52px;
+        }
+
+        /* ==========================================================================
+           2. RESET & STRICT EDITORIAL CONSTRAINTS
+           No border-radius, no box-shadow, no gradients, no decorative shapes
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: var(--font-sans-thin);
+            font-weight: 300;
+            line-height: 1.85;
+            letter-spacing: -0.015em;
+            word-break: keep-all;
+            overflow-x: hidden;
+        }
+
+        /* ==========================================================================
+           3. MIXED TYPOGRAPHY UTILITY CLASSES
+           산돌고딕 무거운/굵은 + 송명(조사·연결어·보조어) + Times New Roman(영문·숫자)
+           ========================================================================== */
+        .sans-thin {
+            font-family: var(--font-sans-thin);
+            font-weight: 300;
+        }
+
+        .sans-bold {
+            font-family: var(--font-sans-bold);
+            font-weight: 700;
+        }
+
+        .sans-heavy {
+            font-family: var(--font-sans-heavy);
+            font-weight: 900;
+            letter-spacing: -0.025em;
+        }
+
+        .serif-kr {
+            font-family: var(--font-serif-kr);
+            font-weight: 400;
+        }
+
+        .en {
+            font-family: var(--font-serif-en);
+            font-weight: 400;
+            letter-spacing: 0;
+        }
+
+        .en-italic {
+            font-family: var(--font-serif-en);
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: 0;
+        }
+
+        .num {
+            font-family: var(--font-serif-en);
+            font-variant-numeric: lining-nums;
+        }
+
+        /* ==========================================================================
+           4. MINIMAL TOP NAVIGATION BAR (READING MODE)
+           ========================================================================== */
+        .editorial-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background-color: var(--bg-canvas);
+            border-bottom: 1px solid var(--border-strong);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+
+        .header-progress {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            height: 2px;
+            background-color: var(--text-primary);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+        }
+
+        .doc-short-title {
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .header-divider {
+            color: var(--border-hairline);
+        }
+
+        .current-chapter-indicator {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-shrink: 0;
+        }
+
+        .text-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid transparent;
+            color: var(--text-primary);
+            font-family: var(--font-sans-thin);
+            font-size: 0.82rem;
+            padding: 4px 0;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+
+        .text-btn:hover, .text-btn.active {
+            border-bottom-color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .mode-switch-btn {
+            background: transparent;
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            font-family: var(--font-sans-bold);
+            font-size: 0.78rem;
+            padding: 5px 12px;
+            cursor: pointer;
+        }
+
+        .mode-switch-btn:hover {
+            background: var(--text-primary);
+            color: var(--bg-canvas);
+        }
+
+        /* ==========================================================================
+           5. CHAPTER INDEX OVERLAY (MINIMAL GRID DRAWER)
+           ========================================================================== */
+        .index-overlay {
+            position: fixed;
+            top: var(--header-height);
+            left: 0;
+            right: 0;
+            background-color: var(--bg-canvas);
+            border-bottom: 1px solid var(--border-strong);
+            z-index: 95;
+            display: none;
+            padding: 32px 24px 40px;
+        }
+
+        .index-overlay.open {
+            display: block;
+        }
+
+        .index-inner {
+            max-width: var(--wide-max-width);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px 40px;
+        }
+
+        .index-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .index-list li {
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .index-list a {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            padding: 10px 0;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 0.92rem;
+        }
+
+        .index-list a:hover {
+            padding-left: 6px;
+        }
+
+        .index-num {
+            font-family: var(--font-serif-en);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            min-width: 48px;
+        }
+
+        /* ==========================================================================
+           6. PROLOGUE & TITLE HEADER
+           ========================================================================== */
+        .prologue-section {
+            padding: calc(var(--header-height) + 96px) 24px 96px;
+            border-bottom: 1px solid var(--border-strong);
+        }
+
+        .prologue-container {
+            max-width: var(--wide-max-width);
+            margin: 0 auto;
+        }
+
+        .report-meta-line {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border-hairline);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .main-report-title {
+            font-size: clamp(2.1rem, 5vw, 3.85rem);
+            line-height: 1.25;
+            margin: 0 0 20px 0;
+        }
+
+        .main-report-subtitle {
+            font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+            color: var(--text-secondary);
+            margin: 0 0 64px 0;
+            line-height: 1.5;
+        }
+
+        .prologue-question-block {
+            max-width: var(--content-max-width);
+            margin-left: auto;
+            padding-top: 40px;
+            border-top: 1px solid var(--border-strong);
+        }
+
+        .prologue-question-title {
+            font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+            line-height: 1.35;
+            margin: 0 0 28px 0;
+        }
+
+        .prologue-lead {
+            font-size: 1.08rem;
+            line-height: 1.9;
+            margin: 0 0 20px 0;
+        }
+
+        /* ==========================================================================
+           7. CHAPTER STRUCTURE (THREE-LAYER HIERARCHY)
+           Layer 1: Large Mixed-Typography Core Proposition
+           Layer 2: Analytical Synthesis & Interactive SVG Diagram
+           Layer 3: Verbatim Research Paper Full Text & Inline Footnotes
+           ========================================================================== */
+        .chapter-section {
+            padding: 96px 24px;
+            border-bottom: 1px solid var(--border-strong);
+        }
+
+        .chapter-inner {
+            max-width: var(--wide-max-width);
+            margin: 0 auto;
+        }
+
+        /* Layer 1: Chapter Header & Core Proposition */
+        .chapter-header {
+            margin-bottom: 56px;
+        }
+
+        .chapter-roman {
+            font-family: var(--font-serif-en);
+            font-size: 0.95rem;
+            letter-spacing: 0.08em;
+            display: block;
+            margin-bottom: 14px;
+            color: var(--text-secondary);
+        }
+
+        .chapter-title {
+            font-size: clamp(2rem, 4.4vw, 3.4rem);
+            line-height: 1.25;
+            margin: 0 0 28px 0;
+        }
+
+        .chapter-proposition {
+            max-width: 820px;
+            font-size: clamp(1.1rem, 1.8vw, 1.32rem);
+            line-height: 1.75;
+            padding-left: 20px;
+            border-left: 2px solid var(--border-strong);
+            margin: 0;
+        }
+
+        /* Layer 2: Interactive Diagram Container */
+        .diagram-frame {
+            margin: 56px 0;
+            border-top: 1px solid var(--border-strong);
+            border-bottom: 1px solid var(--border-strong);
+            padding: 32px 0;
+        }
+
+        .diagram-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .diagram-caption-title {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .diagram-step-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            border: 1px solid var(--border-strong);
+        }
+
+        .step-btn {
+            background: var(--bg-canvas);
+            color: var(--text-primary);
+            border: none;
+            border-right: 1px solid var(--border-strong);
+            padding: 7px 14px;
+            font-family: var(--font-sans-thin);
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .step-btn:last-child {
+            border-right: none;
+        }
+
+        .step-btn.active {
+            background: var(--text-primary);
+            color: var(--bg-canvas);
+            font-weight: 700;
+        }
+
+        .diagram-stage {
+            width: 100%;
+            overflow-x: auto;
+            padding: 16px 0;
+        }
+
+        .diagram-explanation {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-hairline);
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 16px;
+            font-size: 0.92rem;
+            line-height: 1.75;
+        }
+
+        @media (max-width: 640px) {
+            .diagram-explanation {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+        }
+
+        /* Layer 3: Full Verbatim Text Grid (Diagnosis & Proposal Columns) */
+        .verbatim-wrapper {
+            max-width: var(--content-max-width);
+            margin: 0 auto;
+        }
+
+        .verbatim-section-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            padding-bottom: 8px;
+            margin: 48px 0 24px;
+            border-bottom: 1px solid var(--border-strong);
+        }
+
+        .subsection-block {
+            margin-bottom: 40px;
+        }
+
+        .subsection-title {
+            font-size: 1.25rem;
+            line-height: 1.45;
+            margin: 0 0 14px 0;
+        }
+
+        .paper-paragraph {
+            font-family: var(--font-sans-thin);
+            font-weight: 300;
+            font-size: 1.03rem;
+            line-height: 1.92;
+            margin: 0 0 18px 0;
+            color: var(--text-primary);
+        }
+
+        /* Statute / Legal Text Blockquote */
+        .statute-block {
+            margin: 24px 0;
+            padding: 18px 22px;
+            border-left: 1px solid var(--border-strong);
+            background-color: var(--bg-subtle);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* ==========================================================================
+           8. INLINE FOOTNOTE & CITATION SYSTEM
+           ========================================================================== */
+        .fn-ref {
+            display: inline;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--text-primary);
+            padding: 0 2px;
+            margin: 0 1px;
+            font-family: var(--font-serif-en);
+            font-size: 0.85em;
+            color: var(--text-primary);
+            cursor: pointer;
+            vertical-align: baseline;
+        }
+
+        .fn-ref:hover, .fn-ref[aria-expanded="true"] {
+            background-color: var(--text-primary);
+            color: var(--bg-canvas);
+        }
+
+        .inline-footnote-drawer {
+            display: none;
+            margin: 14px 0 24px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-strong);
+            border-bottom: 1px solid var(--border-strong);
+            background-color: var(--bg-subtle);
+            font-size: 0.88rem;
+            line-height: 1.75;
+        }
+
+        .inline-footnote-drawer.open {
+            display: block;
+        }
+
+        .fn-drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .fn-close-btn {
+            background: none;
+            border: none;
+            font-family: var(--font-sans-thin);
+            font-size: 0.78rem;
+            text-decoration: underline;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        /* ==========================================================================
+           9. EPILOGUE (PURE TYPOGRAPHY & GENEROUS WHITESPACE)
+           ========================================================================== */
+        .epilogue-section {
+            min-height: 82vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 24px;
+            border-bottom: 1px solid var(--border-strong);
+        }
+
+        .epilogue-container {
+            max-width: 880px;
+            width: 100%;
+        }
+
+        .epilogue-label {
+            font-family: var(--font-serif-en);
+            font-size: 0.95rem;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            display: block;
+        }
+
+        .epilogue-statement {
+            font-size: clamp(1.55rem, 3.2vw, 2.45rem);
+            line-height: 1.55;
+            margin: 0 0 44px 0;
+        }
+
+        .epilogue-statement:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ==========================================================================
+           10. REFERENCES & COLOPHON (FONT FALLBACK SPECIFICATION)
+           ========================================================================== */
+        .references-section {
+            padding: 72px 24px 96px;
+            max-width: var(--wide-max-width);
+            margin: 0 auto;
+        }
+
+        .ref-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        @media (max-width: 768px) {
+            .ref-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+        }
+
+        .ref-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.88rem;
+            line-height: 1.75;
+        }
+
+        .ref-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .colophon-note {
+            font-size: 0.82rem;
+            line-height: 1.75;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================================================
+           11. PRESENTATION MODE (LECTURE / LARGE SCREEN SYSTEM)
+           ========================================================================== */
+        body.presentation-mode {
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        body.presentation-mode .editorial-header,
+        body.presentation-mode .index-overlay,
+        body.presentation-mode .prologue-section,
+        body.presentation-mode .chapter-section,
+        body.presentation-mode .epilogue-section,
+        body.presentation-mode .references-section {
+            display: none !important;
+        }
+
+        #presentation-stage {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            z-index: 200;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 36px 56px 28px;
+        }
+
+        body.presentation-mode #presentation-stage {
+            display: flex;
+        }
+
+        .pres-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-strong);
+            font-size: 0.9rem;
+        }
+
+        .pres-chapter-select {
+            font-family: var(--font-sans-thin);
+            font-size: 0.9rem;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-canvas);
+            color: var(--text-primary);
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .pres-main-viewport {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 1160px;
+            width: 100%;
+            margin: 0 auto;
+            overflow-y: auto;
+            padding: 24px 0;
+        }
+
+        .pres-slide-title {
+            font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+            line-height: 1.28;
+            margin: 0 0 28px 0;
+        }
+
+        .pres-slide-body {
+            font-size: clamp(1.25rem, 2.1vw, 1.72rem);
+            line-height: 1.75;
+            max-width: 960px;
+        }
+
+        .pres-verbatim-text {
+            font-size: clamp(1.08rem, 1.65vw, 1.35rem);
+            line-height: 1.85;
+            max-width: 920px;
+            border-left: 2px solid var(--border-strong);
+            padding-left: 24px;
+        }
+
+        .pres-bottom-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-hairline);
+            font-size: 0.88rem;
+        }
+
+        .pres-nav-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pres-btn {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            font-family: var(--font-sans-thin);
+            font-size: 0.85rem;
+            padding: 6px 16px;
+            cursor: pointer;
+        }
+
+        .pres-btn:hover {
+            background: var(--text-primary);
+            color: var(--bg-canvas);
+        }
+
+        /* ==========================================================================
+           12. ACCESSIBILITY & PRINT STYLESHEET
+           ========================================================================== */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+
+        @media print {
+            .editorial-header,
+            .index-overlay,
+            .diagram-step-controls,
+            .mode-switch-btn,
+            .fn-close-btn {
+                display: none !important;
+            }
+
+            .prologue-section {
+                padding-top: 24px;
+            }
+
+            .inline-footnote-drawer {
+                display: block !important;
+                border-top: 1px solid #999;
+                border-bottom: 1px solid #999;
+            }
+
+            .chapter-section {
+                page-break-inside: avoid;
+                padding: 40px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         MINIMAL TOP NAVIGATION BAR (독서 모드)
+         ====================================================================== -->
+    <header class="editorial-header" role="banner">
+        <div class="header-progress" id="reading-progress"></div>
+        <div class="header-left">
+            <a href="#prologue" class="doc-short-title">
+                <span class="sans-bold">학생자치권</span><span class="serif-kr">의</span> <span class="sans-bold">헌법적 검토</span>
+            </a>
+            <span class="header-divider" aria-hidden="true">|</span>
+            <span class="current-chapter-indicator" id="current-chapter-label">
+                <span class="en">Prologue.</span> 학생자치는 얼마나 자치적인가?
+            </span>
+        </div>
+        <div class="header-controls">
+            <button type="button" class="text-btn" id="toggle-index-btn" aria-expanded="false" aria-controls="chapter-index-overlay">
+                목차 (<span class="en">Index</span>)
+            </button>
+            <button type="button" class="text-btn" id="toggle-all-footnotes-btn">
+                각주 전체 펼침
+            </button>
+            <button type="button" class="mode-switch-btn" id="enter-presentation-btn">
+                발표 모드 (<span class="en">Fullscreen</span>)
+            </button>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         CHAPTER INDEX DRAWER
+         ====================================================================== -->
+    <nav id="chapter-index-overlay" class="index-overlay" aria-label="연구보고서 목차">
+        <div class="index-inner">
+            <ul class="index-list">
+                <li>
+                    <a href="#prologue" class="index-link">
+                        <span class="index-num">Prologue</span>
+                        <span><span class="sans-bold">학생자치</span><span class="serif-kr">는 얼마나</span> <span class="sans-bold">자치적</span><span class="serif-kr">인가?</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#chapter-1" class="index-link">
+                        <span class="index-num">Ch. I</span>
+                        <span><span class="sans-bold">견제받지 않는 권력</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#chapter-2" class="index-link">
+                        <span class="index-num">Ch. II</span>
+                        <span><span class="sans-bold">선거</span><span class="serif-kr">는 있으나</span> <span class="sans-bold">심판</span><span class="serif-kr">은 없다</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#chapter-3" class="index-link">
+                        <span class="index-num">Ch. III</span>
+                        <span><span class="sans-bold">학생</span><span class="serif-kr">의?</span> <span class="sans-bold">학생</span><span class="serif-kr">에 의한?</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#chapter-4" class="index-link">
+                        <span class="index-num">Ch. IV</span>
+                        <span><span class="sans-bold">의견</span><span class="serif-kr">은 어떻게</span> <span class="sans-bold">결정</span><span class="serif-kr">이 되는가?</span></span>
+                    </a>
+                </li>
+            </ul>
+            <ul class="index-list">
+                <li>
+                    <a href="#chapter-5" class="index-link">
+                        <span class="index-num">Ch. V</span>
+                        <span><span class="sans-bold">학교</span><span class="serif-kr">의</span> <span class="sans-bold">당사자</span><span class="serif-kr">는 누구인가?</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#chapter-6" class="index-link">
+                        <span class="index-num">Ch. VI</span>
+                        <span><span class="sans-bold">권리</span><span class="serif-kr">를 행사할 수 있는</span> <span class="sans-bold">환경</span><span class="serif-kr">인가?</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#chapter-7" class="index-link">
+                        <span class="index-num">Ch. VII</span>
+                        <span><span class="sans-bold">권장되는 활동</span><span class="serif-kr">에서</span> <span class="sans-bold">보장되는 권리</span><span class="serif-kr">로</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#epilogue" class="index-link">
+                        <span class="index-num">Epilogue</span>
+                        <span><span class="sans-bold">학생자치권</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#references" class="index-link">
+                        <span class="index-num">Ref.</span>
+                        <span><span class="sans-bold">참고문헌</span> <span class="serif-kr">및</span> <span class="sans-bold">서체 표기</span></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="reading-main">
+        <!-- ==================================================================
+             PROLOGUE. 학생자치는 얼마나 자치적인가?
+             ================================================================== -->
+        <section id="prologue" class="prologue-section tracked-section" data-label="Prologue. 학생자치는 얼마나 자치적인가?">
+            <div class="prologue-container">
+                <div class="report-meta-line">
+                    <span>헌법학 연구보고서 디지털 판본 · <span class="en">Constitutional Review of Student Self-Governance</span></span>
+                    <span>독서 모드 / 발표 모드(<span class="en">Fullscreen</span>) 지원</span>
+                </div>
+
+                <h1 class="main-report-title">
+                    <span class="sans-heavy">학생자치권</span><span class="serif-kr">의</span> <span class="sans-heavy">헌법적 검토</span>
+                </h1>
+                <p class="main-report-subtitle">
+                    <span class="serif-kr">—</span> <span class="sans-bold">학생자치권</span><span class="serif-kr">의</span> <span class="sans-bold">도출</span><span class="serif-kr">과</span> <span class="sans-bold">제도적 보장</span><span class="serif-kr">을 중심으로</span>
+                </p>
+
+                <div class="prologue-question-block">
+                    <span class="chapter-roman">PROLOGUE</span>
+                    <h2 class="prologue-question-title">
+                        <span class="sans-heavy">학생자치</span><span class="serif-kr">는 얼마나</span> <span class="sans-heavy">자치적</span><span class="serif-kr">인가?</span>
+                    </h2>
+                    <p class="prologue-lead">
+                        헌법상 인간의 존엄과 가치, 행복추구권 및 교육받을 권리의 맥락에서 학생은 단순한 교육의 객체가 아니라 공동체의 의사형성에 참여하는 주체로 이해될 필요가 있다. 그러나 헌법 해석을 통해 학생자치권의 헌법적 근거와 보호영역을 도출하더라도, 실제 학교 현장의 제도와 운영 구조가 이를 뒷받침하지 못한다면 그 권리는 선언적 수준에 머무를 위험이 있다.
+                    </p>
+                    <p class="prologue-lead">
+                        본 연구의 후속 검토는 현행 학생자치제도가 직면한 구조적 한계를 진단하고, 학생자치권이 학교 공동체 내에서 실질적으로 작동하기 위한 법적·제도적 보장의 방향을 모색한다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER I. 견제받지 않는 권력
+             ================================================================== -->
+        <section id="chapter-1" class="chapter-section tracked-section" data-label="Chapter I. 견제받지 않는 권력">
+            <div class="chapter-inner">
+                <!-- 층위 1: 대형 혼합 타이포그래피 핵심 명제 -->
+                <header class="chapter-header">
+                    <span class="chapter-roman">CHAPTER I</span>
+                    <h2 class="chapter-title">
+                        <span class="sans-heavy">견제</span><span class="serif-kr">받지 않는</span> <span class="sans-heavy">권력</span>
+                    </h2>
+                    <p class="chapter-proposition">
+                        집행기구인 학생회와 심의·의결기구인 대의원회 사이의 권한 규정이 미비하고 인적 구성이 중첩되는 조직구조에서는, 권력의 편중과 이해충돌로 인해 민주적 견제가 형식화될 우려가 존재한다.
+                    </p>
+                </header>
+
+                <!-- 층위 2: 7.1 권한과 인적 구성의 중첩 인터랙티브 SVG 도식 -->
+                <div class="diagram-frame" id="diagram-ch1">
+                    <div class="diagram-header">
+                        <h3 class="diagram-caption-title">
+                            <span class="sans-bold">도식 <span class="num">1.</span> 권한</span><span class="serif-kr">과</span> <span class="sans-bold">인적 구성</span><span class="serif-kr">의</span> <span class="sans-bold">중첩</span> <span class="serif-kr">및</span> <span class="sans-bold">개선 구조</span>
+                        </h3>
+                        <div class="diagram-step-controls" role="tablist" aria-label="권한과 인적 구성 단계 선택">
+                            <button type="button" class="step-btn active" data-ch1-step="0"><span class="num">1.</span> 기능적 분화</button>
+                            <button type="button" class="step-btn" data-ch1-step="1"><span class="num">2.</span> 의장 겸직</button>
+                            <button type="button" class="step-btn" data-ch1-step="2"><span class="num">3.</span> 당연직 중첩</button>
+                            <button type="button" class="step-btn" data-ch1-step="3"><span class="num">4.</span> 견제 제약</button>
+                            <button type="button" class="step-btn" data-ch1-step="4"><span class="num">5.</span> 분리·감사 개선안</button>
+                        </div>
+                    </div>
+
+                    <div class="diagram-stage">
+                        <svg id="svg-ch1" viewBox="0 0 860 320" width="100%" height="auto" style="min-width: 600px; display: block;" role="img" aria-label="학생회와 대의원회 권한 및 인적 구성 관계 도식">
+                            <defs>
+                                <marker id="arrow-solid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000" />
+                                </marker>
+                                <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#888888" />
+                                </marker>
+                            </defs>
+
+                            <!-- 좌측 영역: 학생회 (집행기구) -->
+                            <rect x="20" y="20" width="360" height="280" fill="none" stroke="#000000" stroke-width="1" />
+                            <text x="36" y="46" font-size="13" font-weight="700" fill="#000000">학생회 (집행기구)</text>
+                            <line x1="20" y1="58" x2="380" y2="58" stroke="#E0E0E0" stroke-width="1" />
+
+                            <!-- 학생회장 박스 -->
+                            <rect x="44" y="80" width="312" height="58" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+                            <text x="200" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#000000">학생회장</text>
+                            <text id="ch1-pres-sub" x="200" y="125" text-anchor="middle" font-size="11.5" fill="#555555">집행 사무 총괄 및 임원 임명권</text>
+
+                            <!-- 임명 연결선 -->
+                            <line x1="200" y1="138" x2="200" y2="186" stroke="#000000" stroke-width="1" marker-end="url(#arrow-solid)" />
+                            <text id="ch1-appoint-label" x="210" y="166" font-size="11" fill="#555555">임원 임명 (기준·절차 미비 시 편중 우려)</text>
+
+                            <!-- 학생회 임원 박스 -->
+                            <rect x="44" y="190" width="312" height="66" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+                            <text x="200" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#000000">학생회 임원진</text>
+                            <text id="ch1-off-sub" x="200" y="238" text-anchor="middle" font-size="11.5" fill="#555555">각 부서 집행 사무 담당</text>
+
+                            <!-- 우측 영역: 대의원회 (심의·의결기구) -->
+                            <rect x="480" y="20" width="360" height="280" fill="none" stroke="#000000" stroke-width="1" />
+                            <text x="496" y="46" font-size="13" font-weight="700" fill="#000000">대의원회 (심의·의결기구)</text>
+                            <line x1="480" y1="58" x2="840" y2="58" stroke="#E0E0E0" stroke-width="1" />
+
+                            <!-- 대의원회 의장 박스 -->
+                            <rect id="ch1-chair-box" x="504" y="80" width="312" height="58" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+                            <text id="ch1-chair-title" x="660" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#000000">대의원회 의장</text>
+                            <text id="ch1-chair-sub" x="660" y="125" text-anchor="middle" font-size="11.5" fill="#555555">회의 주재 및 안건 처리 운영</text>
+
+                            <!-- 의결 연결선 -->
+                            <line x1="660" y1="138" x2="660" y2="186" stroke="#000000" stroke-width="1" />
+
+                            <!-- 대의원 구성 박스 -->
+                            <rect id="ch1-del-box" x="504" y="190" width="312" height="66" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+                            <text id="ch1-del-title" x="660" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#000000">대의원회 구성원</text>
+                            <text id="ch1-del-sub" x="660" y="238" text-anchor="middle" font-size="11.5" fill="#555555">학생회 사무 심의·의결 및 평가</text>
+
+                            <!-- 중앙 상호작용 화살표 1 (상단: 회장 <-> 의장) -->
+                            <line id="ch1-top-line" x1="356" y1="109" x2="500" y2="109" stroke="#000000" stroke-width="1" stroke-dasharray="4,4" marker-end="url(#arrow-solid)" />
+                            <text id="ch1-top-label" x="430" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#000000">기능적 분화</text>
+
+                            <!-- 중앙 상호작용 화살표 2 (하단: 임원 <-> 대의원) -->
+                            <line id="ch1-bot-line" x1="504" y1="223" x2="360" y2="223" stroke="#000000" stroke-width="1" marker-end="url(#arrow-solid)" />
+                            <text id="ch1-bot-label" x="430" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#000000">심의·견제</text>
+                        </svg>
+                    </div>
+
+                    <div class="diagram-explanation">
+                        <div class="sans-bold" id="ch1-exp-stage">단계 1. 기능적 분화</div>
+                        <div id="ch1-exp-text">원칙적으로 학생회는 사업을 집행하는 기구이고, 대의원회는 학생회 사무를 심의·의결하고 집행 결과를 평가하는 기구로서 기능적으로 분화된다. 그러나 구체적 권한 규정이 없으면 견제는 형식에 그친다.</div>
+                    </div>
+                </div>
+
+                <!-- 층위 3: 연구보고서 전체 원문 (진단 + 제언) -->
+                <div class="verbatim-wrapper">
+                    <div class="verbatim-section-label">I. <span class="sans-bold">현황</span> <span class="serif-kr">및</span> <span class="sans-bold">구조적 진단</span> (원문)</div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">권한</span><span class="serif-kr">의</span> <span class="sans-bold">미비</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            국가에서는 헌법과 법률에 의하여 각 주체의 권한이 규정되고, 이에 근거하여 권한의 행사에 대한 상호 견제가 이루어진다. 이와 달리 학생자치기구의 각 주체가 가지는 권한은 학교별 학생회칙 등에 의존한다. 일례로 대의원회가 학생회 사무에 관한 심의·의결권을 가지고 있다고 하더라도, 자료제출 요구, 업무보고 요구, 집행 결과의 평가 등에 관한 구체적인 권한을 가지지 못한다면 대의원회의 견제는 형식적인 수준에 머무를 수밖에 없다.
+                        </p>
+                    </div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">인적 구성 중첩</span><span class="serif-kr">과</span> <span class="sans-bold">견제</span><span class="serif-kr">의 문제</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            학생회와 대의원회의 인적 구성이 중첩되는 문제가 존재한다. 학생회장이 임명한 학생회 임원들이 당연직 대의원을 겸직하는 경우, 학생회의 집행을 평가하고 심의하여야 할 대의원회의 구성원 중 일부가 해당 집행의 주체가 된다. 이러한 조직구조는 대의원회의 독립적인 심의와 평가를 제약할 우려가 있다. 특히 학생회의 수반인 학생회장이 학생회 사무를 심의·의결하는 대의원회의 의장까지 겸직하는 경우, 자신의 업무 수행을 평가하여야 할 기구의 운영에도 관여하게 된다. 이러한 구조에서는 학생회에 비판적인 의견이 자유롭게 제시되고 논의되기 어려울 가능성이 존재한다.
+                        </p>
+                    </div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">작은 사회</span><span class="serif-kr">와</span> <span class="sans-bold">권력</span><span class="serif-kr">의</span> <span class="sans-bold">편중</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            학생회는 작은 사회이다. 학생회 임원진의 선발에 관한 권한이 학생회장에게 집중되어 있고, 명확한 선발 기준과 절차가 마련되어 있지 않은 경우 학생회장과 친밀한 관계에 있는 학생들로 인적 구성이 편중될 수 있다. 또한 학생회 임원에 대한 학년 제한 등이 존재하는 경우 특정 학년의 학생들이 학생자치기구의 구성에서 과도한 비중을 차지할 수 있다. 이러한 학생회 임원들이 대의원회를 겸직한다면 특정 집단의 영향력은 학생회에 그치지 않고 대의원회의 의사결정 과정에도 미칠 수 있다. 학생자치권의 주체는 학생회장과 임원에 한정되지 아니하며, 학생 일반이어야 한다.
+                        </p>
+                    </div>
+
+                    <div class="verbatim-section-label">II. <span class="sans-bold">제도적 보장을 위한 제언</span> (원문)</div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">권한</span><span class="serif-kr">의</span> <span class="sans-bold">명확화</span><span class="serif-kr">와</span> <span class="sans-bold">민주적 견제</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            학생회와 대의원회의 각 주체가 가지는 권한을 명확히 규정하고, 학생회장과 대의원회 의장을 분리하며 학생회 임원의 당연직 대의원 겸직을 재검토할 필요가 있다. 또한 국회의 국정감사 및 국정조사제도를 원용한 학생자치감사와 학생자치조사제도를 도입하여 대의원회가 학생회의 주요 사업과 업무 수행에 관하여 보고받고 이를 평가할 수 있도록 하며, 학생대표에 대한 해임 및 소환절차를 마련할 필요가 있다. 특히 학생자치감사제도는 학생회에 대한 불신을 전제로 운영되는 것이 아니라, 학생회가 자신의 업무 수행에 대하여 학생들에게 설명하고 대의원회가 그 결과를 평가하는 정기적인 절차로서 운영되어야 한다.
+                        </p>
+                    </div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">평등한 참여 기회</span><span class="serif-kr">의</span> <span class="sans-bold">보장</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            학생회 임원진에 대한 인사권이 아무런 기준과 절차 없이 행사되는 경우 일부 학생들에게 학생자치기구에 참여할 기회가 집중될 가능성이 존재한다. 따라서 학생회 임원에 관한 모집 및 선발 절차를 전체 학생에게 공개하고, 선발에 필요한 자격과 평가 기준을 사전에 공지하며, 합리적 이유가 없는 학년 등의 자격 제한을 최소화하여야 한다. 이는 단순히 업무 수행 능력이 뛰어난 학생을 선발하기 위한 것이 아니라, 학생자치기구에 참여하고자 하는 학생들에게 평등한 기회를 제공하기 위한 것이다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER II. 선거는 있으나 심판은 없다
+             ================================================================== -->
+        <section id="chapter-2" class="chapter-section tracked-section" data-label="Chapter II. 선거는 있으나 심판은 없다">
+            <div class="chapter-inner">
+                <header class="chapter-header">
+                    <span class="chapter-roman">CHAPTER II</span>
+                    <h2 class="chapter-title">
+                        <span class="sans-heavy">선거</span><span class="serif-kr">는 있으나</span> <span class="sans-heavy">심판</span><span class="serif-kr">은 없다</span>
+                    </h2>
+                    <p class="chapter-proposition">
+                        선거는 대표자의 선별(<span class="en-italic">Selection</span>)뿐만 아니라 사후적 평가와 제재(<span class="en-italic">Sanctioning</span>)를 통해 정치적 책임성(<span class="en-italic">Political Accountability</span>)을 확보한다. 피선거권 학년 제한과 단임제 구조는 선거를 통한 사후적 심판의 경로를 제약한다.
+                    </p>
+                </header>
+
+                <!-- 층위 2: 7.2 선거와 정치적 책임성 SVG 인터랙티브 모델 -->
+                <div class="diagram-frame" id="diagram-ch2">
+                    <div class="diagram-header">
+                        <h3 class="diagram-caption-title">
+                            <span class="sans-bold">도식 <span class="num">2.</span> 선거</span><span class="serif-kr">의</span> <span class="sans-bold">선별</span>(<span class="en-italic">Selection</span>)<span class="serif-kr">과</span> <span class="sans-bold">사후적 제재</span>(<span class="en-italic">Sanctioning</span>) <span class="sans-bold">순환 구조</span>
+                        </h3>
+                        <div class="diagram-step-controls" role="tablist" aria-label="선거와 정치적 책임성 구조 선택">
+                            <button type="button" class="step-btn active" data-ch2-mode="current">현행: 단임·학년 제한 구조</button>
+                            <button type="button" class="step-btn" data-ch2-mode="reform">개선: 재선 허용·대체적 책임성 수단</button>
+                        </div>
+                    </div>
+
+                    <div class="diagram-stage">
+                        <svg id="svg-ch2" viewBox="0 0 860 270" width="100%" height="auto" style="min-width: 600px; display: block;" role="img" aria-label="선거와 정치적 책임성 순환 도식">
+                            <!-- 1단계: 선거(선별) -->
+                            <rect x="20" y="45" width="180" height="86" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+                            <text x="110" y="75" text-anchor="middle" font-size="13.5" font-weight="700" fill="#000000">1. 선거 (선별)</text>
+                            <text x="110" y="95" text-anchor="middle" font-size="11.5" font-family="Times New Roman" font-style="italic" fill="#555555">Selection</text>
+                            <text id="ch2-node1-sub" x="110" y="115" text-anchor="middle" font-size="11" fill="#555555">특정 학년 제한된 피선거권</text>
+
+                            <!-- 연결 1 -> 2 -->
+                            <line x1="200" y1="88" x2="256" y2="88" stroke="#000000" stroke-width="1" marker-end="url(#arrow-solid)" />
+
+                            <!-- 2단계: 업무 수행 -->
+                            <rect x="260" y="45" width="180" height="86" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+                            <text x="350" y="75" text-anchor="middle" font-size="13.5" font-weight="700" fill="#000000">2. 대표자 업무 수행</text>
+                            <text x="350" y="95" text-anchor="middle" font-size="11.5" font-family="Times New Roman" font-style="italic" fill="#555555">Performance</text>
+                            <text id="ch2-node2-sub" x="350" y="115" text-anchor="middle" font-size="11" fill="#555555">차기 선거 의식 유인 약화</text>
+
+                            <!-- 연결 2 -> 3 -->
+                            <line x1="440" y1="88" x2="496" y2="88" stroke="#000000" stroke-width="1" marker-end="url(#arrow-solid)" />
+
+                            <!-- 3단계: 유권자 사후 평가 -->
+                            <rect x="500" y="45" width="180" height="86" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+                            <text x="590" y="75" text-anchor="middle" font-size="13.5" font-weight="700" fill="#000000">3. 유권자 사후 평가</text>
+                            <text x="590" y="95" text-anchor="middle" font-size="11.5" font-family="Times New Roman" font-style="italic" fill="#555555">Retrospective Evaluation</text>
+                            <text x="590" y="115" text-anchor="middle" font-size="11" fill="#555555">공약 이행 및 직무 평가</text>
+
+                            <!-- 하단 피드백 루프: 3 -> 4(제재/보상) -> 1 -->
+                            <path id="ch2-feedback-path" d="M 590 131 L 590 212 L 110 212 L 110 136" fill="none" stroke="#888888" stroke-width="1.2" stroke-dasharray="5,5" />
+                            
+                            <!-- 단절 표시(현행) / 연결 박스(개선) -->
+                            <rect id="ch2-sanction-box" x="230" y="182" width="240" height="58" fill="#FFFFFF" stroke="#888888" stroke-width="1" stroke-dasharray="4,4" />
+                            <text id="ch2-sanction-title" x="350" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#555555">사후적 선거 제재(Sanctioning) 단절</text>
+                            <text id="ch2-sanction-sub" x="350" y="226" text-anchor="middle" font-size="11" fill="#888888">재선 기회 부재 → 재선·낙선으로 연결 불가</text>
+                        </svg>
+                    </div>
+
+                    <div class="diagram-explanation">
+                        <div class="sans-bold" id="ch2-exp-label">현행 구조 분석</div>
+                        <div id="ch2-exp-text">재선이 불가능한 단임제에서도 정기적 보고나 평판 등 모든 정치적 책임성이 완전히 소멸하는 것은 아니나, 유권자인 학생들이 대표자의 업무 수행 평가를 후속 선거에서의 재선 또는 낙선이라는 직접적 제재(Sanctioning)로 연결할 수 있는 제도적 경로가 차단된다.</div>
+                    </div>
+                </div>
+
+                <!-- 층위 3: 원문 -->
+                <div class="verbatim-wrapper">
+                    <div class="verbatim-section-label">I. <span class="sans-bold">현황</span> <span class="serif-kr">및</span> <span class="sans-bold">이론적 검토</span> (원문)</div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">선거</span><span class="serif-kr">는 있으나</span> <span class="sans-bold">심판</span><span class="serif-kr">은 없다</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            선거는 대표자를 선별하는 기능뿐만 아니라, 대표자의 업무 수행에 대한 평가와 제재를 통해 정치적 책임성(<span class="en-italic">political accountability</span>)을 확보하는 기능을 수행한다(<button type="button" class="fn-ref" data-fn="fn-fearon" aria-expanded="false">Fearon, 1999</button>; <button type="button" class="fn-ref" data-fn="fn-manin" aria-expanded="false">Manin, Przeworski &amp; Stokes, 1999</button>). 그러나 학생회장의 피선거권이 특정 학년으로 제한되고 재선의 기회가 존재하지 않는 학생자치제도에서는 선거의 이러한 기능이 제한된다. 학생들은 선출된 학생회장의 업무 수행을 평가할 수는 있으나, 그 평가를 현직 대표자의 재선 또는 낙선이라는 결과로 직접 연결할 수 없기 때문이다.
+                        </p>
+
+                        <!-- 인라인 학술 각주 패널 -->
+                        <div id="fn-fearon" class="inline-footnote-drawer" role="region" aria-label="Fearon 1999 문헌 주석">
+                            <div class="fn-drawer-header">
+                                <span>문헌 주석 · <span class="en">Fearon (1999)</span></span>
+                                <button type="button" class="fn-close-btn" data-close-fn="fn-fearon">닫기</button>
+                            </div>
+                            <div>
+                                <span class="en">Fearon, James D. (1999). “Electoral Accountability and the Control of Politicians: Selecting Good Types versus Sanctioning Poor Performance.” In Adam Przeworski, Susan C. Stokes, &amp; Bernard Manin (Eds.), <em>Democracy, Accountability, and Representation</em>. Cambridge University Press.</span><br>
+                                — 선거를 통한 민주적 통제를 유능한 대표자를 고르는 ‘선별(<span class="en-italic">selection</span>)’ 메커니즘과 현직자의 업무 수행을 사후적으로 보상·제재하는 ‘제재(<span class="en-italic">sanctioning</span>)’ 메커니즘으로 구분하여 분석한다.
+                            </div>
+                        </div>
+
+                        <div id="fn-manin" class="inline-footnote-drawer" role="region" aria-label="Manin, Przeworski & Stokes 1999 문헌 주석">
+                            <div class="fn-drawer-header">
+                                <span>문헌 주석 · <span class="en">Manin, Przeworski &amp; Stokes (1999)</span></span>
+                                <button type="button" class="fn-close-btn" data-close-fn="fn-manin">닫기</button>
+                            </div>
+                            <div>
+                                <span class="en">Manin, Bernard, Adam Przeworski, &amp; Susan C. Stokes (1999). “Elections and Representation.” In <em>Democracy, Accountability, and Representation</em>. Cambridge University Press.</span><br>
+                                — 유권자가 과거의 업적에 기초하여 대표자에게 책임을 묻는 회고적 투표(<span class="en-italic">retrospective voting</span>)와 정치적 책임성(<span class="en-italic">accountability</span>)의 조건을 규명한다. 다만 재선 제한이 존재하는 경우에도 선거 이외의 제도적 장치를 통한 책임성 보완이 논의될 수 있다.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="verbatim-section-label">II. <span class="sans-bold">제도적 보장을 위한 제언</span> (원문)</div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">선거제도</span><span class="serif-kr">의</span> <span class="sans-bold">개선</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            선출된 학생대표의 업무 수행에 대한 평가와 정치적 책임성의 확보를 위하여 임기 및 선거 주기를 한 학기로 단축하고, 피선거권을 원칙적으로 모든 학년의 학생에게 보장하며, 재선을 허용하는 방안을 제안한다. 이를 통해 학생들은 선출된 학생회장의 업무 수행에 대한 평가를 후속 선거에 반영할 수 있으며, 재선을 원하는 학생대표는 학생들의 이익을 고려하고 공약 사항을 충실히 이행할 유인을 가지게 된다. 다만 재선을 허용하기 어려운 경우에는 정기적인 업무보고, 학생들에 의한 업무평가, 대의원회의 감사 및 해임절차 등 선거 이외의 민주적 책임성 확보수단을 마련할 필요가 있다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER III. 학생의? 학생에 의한?
+             ================================================================== -->
+        <section id="chapter-3" class="chapter-section tracked-section" data-label="Chapter III. 학생의? 학생에 의한?">
+            <div class="chapter-inner">
+                <header class="chapter-header">
+                    <span class="chapter-roman">CHAPTER III</span>
+                    <h2 class="chapter-title">
+                        <span class="sans-heavy">학생</span><span class="serif-kr">의?</span> <span class="sans-heavy">학생</span><span class="serif-kr">에 의한?</span>
+                    </h2>
+                    <p class="chapter-proposition">
+                        학생자치기구가 외형적으로 존재하더라도 담당교사 주도로 운영되어 학생들이 의제에 대한 통제권(<span class="en-italic">Control of the Agenda</span>)을 가지지 못한다면, 학생자치는 낮은 수준의 형식적 참여에 머무르게 된다.
+                    </p>
+                </header>
+
+                <!-- 층위 2: 7.3 Hart(1992) 참여사다리 인터랙티브 탐색기 -->
+                <div class="diagram-frame" id="diagram-ch3">
+                    <div class="diagram-header">
+                        <h3 class="diagram-caption-title">
+                            <span class="sans-bold">도식 <span class="num">3.</span> <span class="en">Hart (1992)</span> 참여사다리</span><span class="serif-kr">의</span> <span class="sans-bold">원전 분류</span> <span class="serif-kr">및</span> <span class="sans-bold">의제 통제</span>
+                        </h3>
+                        <span class="sans-thin" style="font-size: 0.8rem; color: var(--text-secondary);">각 단계를 선택하여 형식적 참여와 실질적 참여의 기준을 확인하십시오.</span>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 32px; align-items: start;">
+                        <!-- 좌측: 8단계 사다리 SVG/리스트 -->
+                        <div id="hart-ladder-list" style="border-top: 1px solid var(--border-strong);">
+                            <!-- JS로 원전 8단계 렌더링 -->
+                        </div>
+
+                        <!-- 우측: 선택 단계 분석 패널 -->
+                        <div style="border: 1px solid var(--border-strong); padding: 24px;">
+                            <div id="hart-detail-category" style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px;">분류</div>
+                            <h4 id="hart-detail-title" style="font-size: 1.25rem; margin: 0 0 16px 0;">단계 제목</h4>
+                            <p id="hart-detail-desc" style="font-size: 0.95rem; line-height: 1.8; margin: 0 0 20px 0;">설명</p>
+                            <div style="padding-top: 14px; border-top: 1px solid var(--border-hairline); font-size: 0.86rem; color: var(--text-secondary);">
+                                <span class="sans-bold" style="color: #000;">의제 통제(<span class="en-italic">Dahl</span>) 관점:</span>
+                                <span id="hart-detail-dahl">분석 내용</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 층위 3: 원문 -->
+                <div class="verbatim-wrapper">
+                    <div class="verbatim-section-label">I. <span class="sans-bold">현황</span> <span class="serif-kr">및</span> <span class="sans-bold">이론적 검토</span> (원문)</div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">학생</span><span class="serif-kr">의?</span> <span class="sans-bold">학생</span><span class="serif-kr">에 의한?</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            <button type="button" class="fn-ref" data-fn="fn-hart" aria-expanded="false">Hart(1992)</button>는 아동의 참여 수준을 구분하는 참여사다리(<span class="en-italic">ladder of participation</span>)를 제안했다. 학생회와 대의원회의 운영이 담당교사의 주도로 이루어지는 경우, 학생들은 자신들이 주도적으로 연간 일정을 계획하고, 각종 행사를 기획하며, 직접 의제를 설정하고 논의하는 데 제약을 받을 수 있다(<button type="button" class="fn-ref" data-fn="fn-dahl" aria-expanded="false">Dahl, 1989</button>). 학생자치기구의 존재에도 불구하고 학생들이 실질적인 의사결정의 주체가 되지 못한다면, 학생자치는 낮은 수준의 참여에 머무르게 된다.
+                        </p>
+
+                        <div id="fn-hart" class="inline-footnote-drawer" role="region" aria-label="Hart 1992 문헌 주석">
+                            <div class="fn-drawer-header">
+                                <span>문헌 주석 · <span class="en">Hart (1992)</span></span>
+                                <button type="button" class="fn-close-btn" data-close-fn="fn-hart">닫기</button>
+                            </div>
+                            <div>
+                                <span class="en">Hart, Roger A. (1992). <em>Children’s Participation: From Tokenism to Citizenship</em>. Innocenti Essays No. 4, UNICEF International Child Development Centre.</span><br>
+                                — 아동·청소년의 참여 수준을 하위 3단계의 ‘비참여(<span class="en-italic">Non-participation</span>: 조작, 장식, 형식적 참여)’와 상위 5단계의 ‘참여의 정도(<span class="en-italic">Degrees of Participation</span>)’로 체계화한 고전적 분석 틀이다. 특정 학교가 어느 단계에 속하는지는 개별 학교의 운영 실태에 따라 달라진다.
+                            </div>
+                        </div>
+
+                        <div id="fn-dahl" class="inline-footnote-drawer" role="region" aria-label="Dahl 의제 통제 문헌 주석">
+                            <div class="fn-drawer-header">
+                                <span>문헌 주석 · <span class="en">Dahl (1989)</span></span>
+                                <button type="button" class="fn-close-fn" data-close-fn="fn-dahl">닫기</button>
+                            </div>
+                            <div>
+                                <span class="en">Dahl, Robert A. (1989). <em>Democracy and Its Critics</em>. Yale University Press.</span><br>
+                                — 로버트 달(Robert A. Dahl)은 민주적 과정의 핵심 기준으로 ‘의제에 대한 최종적 통제(<span class="en-italic">final control of the agenda</span>)’를 제시한다. 구성원에게 투표나 논의의 외형이 주어지더라도 무엇을 논의할 것인지(의제 설정권)를 외부 주체가 독점한다면 실질적 자치는 성립할 수 없다.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="verbatim-section-label">II. <span class="sans-bold">제도적 보장을 위한 제언</span> (원문)</div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">학생자치기구</span><span class="serif-kr">의</span> <span class="sans-bold">자율성 보장</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            학생자치기구의 조직 및 운영에 관한 규정의 제정과 개정에 학생들이 주체적으로 참여할 수 있도록 하고, 학생자치기구가 자신의 활동 목적과 내용, 의제와 운영방식을 스스로 결정할 수 있도록 하여야 한다. 학교 및 담당교사는 학생자치활동에 필요한 교육적·행정적 지원을 제공하되, 학생자치기구의 의사결정 과정에서 학생들의 의사를 자신의 의사로 대체하여서는 아니 된다. 학교와 교사의 개입이 필요한 경우에도 그 근거와 사유가 명확하게 제시되어야 한다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER IV. 의견은 어떻게 결정이 되는가?
+             ================================================================== -->
+        <section id="chapter-4" class="chapter-section tracked-section" data-label="Chapter IV. 의견은 어떻게 결정이 되는가?">
+            <div class="chapter-inner">
+                <header class="chapter-header">
+                    <span class="chapter-roman">CHAPTER IV</span>
+                    <h2 class="chapter-title">
+                        <span class="sans-heavy">의견</span><span class="serif-kr">은 어떻게</span> <span class="sans-heavy">결정</span><span class="serif-kr">이 되는가?</span>
+                    </h2>
+                    <p class="chapter-proposition">
+                        자유롭고 평등한 의사형성과 정치적 책임성은 공식화된 안건 의결 절차와 회의 운영 규칙, 그리고 회의록·예산·업무보고의 투명한 공개를 통해 뒷받침된다.
+                    </p>
+                </header>
+
+                <!-- 층위 2: 7.5 의사결정 6단계 절차 인터랙티브 다이어그램 -->
+                <div class="diagram-frame" id="diagram-ch4">
+                    <div class="diagram-header">
+                        <h3 class="diagram-caption-title">
+                            <span class="sans-bold">도식 <span class="num">4.</span> 민주적 의사결정 <span class="num">6</span>단계 절차</span> <span class="serif-kr">및</span> <span class="sans-bold">정보공개 체계</span>
+                        </h3>
+                        <span class="sans-thin" style="font-size: 0.8rem; color: var(--text-secondary);">각 절차 노드를 선택하여 단계별 참여 보장 장치를 확인하십시오.</span>
+                    </div>
+
+                    <div class="diagram-stage">
+                        <svg id="svg-ch4" viewBox="0 0 900 130" width="100%" height="auto" style="min-width: 680px; display: block;" role="img" aria-label="민주적 의사결정 6단계 흐름도">
+                            <!-- 연결선 -->
+                            <line x1="75" y1="55" x2="825" y2="55" stroke="#000000" stroke-width="1" />
+                            <!-- JS로 6개 노드 렌더링 -->
+                            <g id="ch4-nodes-group"></g>
+                        </svg>
+                    </div>
+
+                    <div class="diagram-explanation">
+                        <div class="sans-bold" id="ch4-exp-stage">1단계. 안건 발의</div>
+                        <div id="ch4-exp-text">학생회 임원이나 일부 대표자뿐만 아니라 일반 학생과 대의원이 자율적으로 공동체의 문제를 공식 안건으로 발의할 수 있는 경로가 보장되어야 한다.</div>
+                    </div>
+                </div>
+
+                <!-- 층위 3: 원문 -->
+                <div class="verbatim-wrapper">
+                    <div class="verbatim-section-label"><span class="sans-bold">제도적 보장을 위한 제언</span> (원문)</div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">민주적 의사결정 절차</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            학생과 대의원이 자율적으로 안건을 발의하고, 충분한 정보를 바탕으로 토론과 의결에 참여할 수 있도록 공식적인 안건 의결 절차를 마련할 필요가 있다. 발의된 안건은 소관 기구의 검토를 거쳐 회의에 앞서 공지하고, 학생들의 의견수렴을 거친 후 대의원회의 토론 및 의결이 이루어지도록 하여야 한다. 의결 이후에는 그 내용을 공개하고 집행 및 결과보고가 이루어지도록 한다. 이와 함께 발언권과 발언 순서, 토론 및 표결 절차, 소수의견의 기록 등 회의 운영에 관한 기본적인 규칙을 마련하여 학생들의 자유롭고 평등한 의사형성을 보장하여야 한다.
+                        </p>
+                    </div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">정보공개</span><span class="serif-kr">와</span> <span class="sans-bold">정치적 책임성</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            학생회는 자신의 권한에 민주적 정당성을 부여한 학생들에게 학생회가 현재 어떠한 일을 수행하고 있는지 공개적으로 알리고 평가받을 필요가 있다. 따라서 학생회의 주요 사업과 공약의 이행 정도, 예산의 사용 내역 등에 관하여 정기적인 업무보고 및 브리핑 제도를 도입할 필요가 있다. 또한 대의원회는 학생들의 생활과 밀접한 안건에 대한 토론을 진행하고 학생들의 의견을 결집하는 자리로서, 일반 학생들이 의사결정 과정을 확인할 수 있도록 회의록과 의결 내용을 원칙적으로 공개하여야 한다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER V. 학교의 당사자는 누구인가?
+             ================================================================== -->
+        <section id="chapter-5" class="chapter-section tracked-section" data-label="Chapter V. 학교의 당사자는 누구인가?">
+            <div class="chapter-inner">
+                <header class="chapter-header">
+                    <span class="chapter-roman">CHAPTER V</span>
+                    <h2 class="chapter-title">
+                        <span class="sans-heavy">학교</span><span class="serif-kr">의</span> <span class="sans-heavy">당사자</span><span class="serif-kr">는 누구인가?</span>
+                    </h2>
+                    <p class="chapter-proposition">
+                        의견을 표명할 기회(<span class="en-italic">Voice</span>)와 그 의견이 실질적으로 고려되는 것(<span class="en-italic">Influence</span>)은 구별되어야 한다. 학교운영위원회의 재량적 필요성 판단에 의존하는 현행 시행령 규정만으로는 학생참여의 지속성과 실질성을 담보하기 어렵다.
+                    </p>
+                </header>
+
+                <!-- 층위 2: 7.4 Lundy(2007) 피청취권 4요소 모델 -->
+                <div class="diagram-frame" id="diagram-ch5">
+                    <div class="diagram-header">
+                        <h3 class="diagram-caption-title">
+                            <span class="sans-bold">도식 <span class="num">5.</span> <span class="en">Lundy (2007)</span> 피청취권 <span class="num">4</span>요소 모델</span> <span class="serif-kr">및</span> <span class="sans-bold">현행 법령 대비</span>
+                        </h3>
+                        <div class="diagram-step-controls" role="tablist" aria-label="Lundy 모델 요소 선택">
+                            <button type="button" class="step-btn active" data-lundy-idx="0"><span class="num">1.</span> <span class="en-italic">Space</span></button>
+                            <button type="button" class="step-btn" data-lundy-idx="1"><span class="num">2.</span> <span class="en-italic">Voice</span></button>
+                            <button type="button" class="step-btn" data-lundy-idx="2"><span class="num">3.</span> <span class="en-italic">Audience</span></button>
+                            <button type="button" class="step-btn" data-lundy-idx="3"><span class="num">4.</span> <span class="en-italic">Influence</span></button>
+                        </div>
+                    </div>
+
+                    <div class="diagram-stage">
+                        <svg id="svg-ch5" viewBox="0 0 860 210" width="100%" height="auto" style="min-width: 620px; display: block;" role="img" aria-label="Lundy의 4요소 피청취권 모델 도식">
+                            <g id="ch5-lundy-group"></g>
+                        </svg>
+                    </div>
+
+                    <div class="diagram-explanation">
+                        <div class="sans-bold" id="ch5-exp-title">1. Space (안전한 표현 공간)</div>
+                        <div id="ch5-exp-text">학생들이 학교생활과 관련된 자신의 견해를 두려움 없이 자유롭게 형성하고 표현할 수 있는 제도적·물리적 기회가 먼저 보장되어야 한다.</div>
+                    </div>
+                </div>
+
+                <!-- 층위 3: 원문 -->
+                <div class="verbatim-wrapper">
+                    <div class="verbatim-section-label">I. <span class="sans-bold">현황</span> <span class="serif-kr">및</span> <span class="sans-bold">법령 검토</span> (원문)</div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">학교 의사결정</span><span class="serif-kr">에서의</span> <span class="sans-bold">학생참여</span>
+                        </h3>
+
+                        <div class="statute-block">
+                            <span class="sans-bold">「초·중등교육법 시행령」 제59조의4(학생의 의견청취 등)</span><br>
+                            국·공립학교에 두는 운영위원회는 학생의 학교생활에 밀접하게 관련된 사항을 심의하기 위하여 필요하다고 인정하는 경우에는 학생대표 등을 회의에 참석하게 하여 의견을 들을 수 있다.
+                        </div>
+
+                        <p class="paper-paragraph">
+                            「초·중등교육법 시행령」 제59조의4는 일정한 사항의 심의를 위하여 필요하다고 인정하는 경우 국·공립학교의 학교운영위원회가 학생대표 등을 회의에 참석하게 하여 의견을 들을 수 있도록 하고 있다. 그러나 학생에게 직접적으로 영향을 미치는 사안에 대한 학생대표의 의견청취가 학교운영위원회의 필요성 판단에 의존한다는 점에서 한계를 가진다. 의견을 표명할 기회와 그 의견이 실질적으로 고려되는 것은 구별되어야 하며(<button type="button" class="fn-ref" data-fn="fn-lundy" aria-expanded="false">Lundy, 2007</button>), 현행 제도만으로는 학생참여의 지속성과 실질성을 충분히 담보하기 어렵다.
+                        </p>
+
+                        <div id="fn-lundy" class="inline-footnote-drawer" role="region" aria-label="Lundy 2007 문헌 주석">
+                            <div class="fn-drawer-header">
+                                <span>문헌 주석 · <span class="en">Lundy (2007)</span></span>
+                                <button type="button" class="fn-close-btn" data-close-fn="fn-lundy">닫기</button>
+                            </div>
+                            <div>
+                                <span class="en">Lundy, Laura (2007). “‘Voice’ is not enough: conceptualising Article 12 of the United Nations Convention on the Rights of the Child.” <em>British Educational Research Journal</em>, 33(6), 927–942.</span><br>
+                                — 유엔아동권리협약 제12조(의견표명권)가 실질적으로 실현되기 위해서는 단순히 ‘목소리(<span class="en-italic">Voice</span>)’를 내는 것만으로는 불충분하며, <span class="en-italic">Space</span>(공간), <span class="en-italic">Voice</span>(목소리), <span class="en-italic">Audience</span>(경청할 청중), <span class="en-italic">Influence</span>(의견의 실질적 반영과 결과 회신)라는 네 가지 요소가 순차적으로 결합되어야 함을 논증한다.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="verbatim-section-label">II. <span class="sans-bold">제도적 보장을 위한 제언</span> (원문)</div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">학교 의사결정</span><span class="serif-kr">에 대한</span> <span class="sans-bold">학생참여</span><span class="serif-kr">의</span> <span class="sans-bold">제도화</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            학생의 학교생활에 직접적으로 영향을 미치는 사항에 대해서는 학생들의 의견수렴 및 학생대표의 의견청취 절차를 원칙적으로 의무화할 필요가 있다. 나아가 학생대표의 학교운영위원회 참여를 확대하고, 학생의 학교생활과 관련된 주요 사안에 대한 안건 제안 및 의견표명의 기회를 보장하여야 한다. 학교는 학생들의 의견을 정당한 비중으로 고려하여야 하며, 그 의견을 수용하지 아니하는 경우에도 해당 판단의 이유와 처리 결과를 학생들에게 설명할 필요가 있다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER VI. 권리를 행사할 수 있는 환경인가?
+             ================================================================== -->
+        <section id="chapter-6" class="chapter-section tracked-section" data-label="Chapter VI. 권리를 행사할 수 있는 환경인가?">
+            <div class="chapter-inner">
+                <header class="chapter-header">
+                    <span class="chapter-roman">CHAPTER VI</span>
+                    <h2 class="chapter-title">
+                        <span class="sans-heavy">권리</span><span class="serif-kr">를 행사할 수 있는</span> <span class="sans-heavy">환경</span><span class="serif-kr">인가?</span>
+                    </h2>
+                    <p class="chapter-proposition">
+                        참여의 형식적 기회 부여만으로는 충분하지 않다. 시간·공간·재정적 조건과 정보·역량 지원, 권리구제절차, 그리고 문서행정을 통한 조직의 연속성이 결합될 때 학생자치권은 실질적으로 행사될 수 있다.
+                    </p>
+                </header>
+
+                <!-- 층위 3: 원문 -->
+                <div class="verbatim-wrapper">
+                    <div class="verbatim-section-label">I. <span class="sans-bold">현황</span> <span class="serif-kr">및</span> <span class="sans-bold">환경적 제약 진단</span> (원문)</div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">권리</span><span class="serif-kr">를 행사할 수 있는</span> <span class="sans-bold">환경</span><span class="serif-kr">인가?</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            입시 중심의 교육환경에서 학생들은 학업에 대한 부담으로 인해 학생자치활동에 충분한 시간과 노력을 투입하기 어려울 수 있다. 이는 학생자치활동에 참여할 수 있는 형식적 기회가 존재하더라도 그 권리의 실질적인 행사가 제약될 수 있음을 의미한다. 또한 학생회와 대의원회가 어떠한 일을 수행하고 어떠한 방식으로 운영되는지 알지 못한다면, 학생들은 공동체의 의사결정에 실질적으로 참여하거나 대표자의 업무 수행을 평가하기 어렵다. 학생자치권의 실질적 보장을 위해서는 참여의 기회뿐만 아니라 그 권리를 행사할 수 있는 환경이 마련되어야 한다.
+                        </p>
+                    </div>
+
+                    <div class="verbatim-section-label">II. <span class="sans-bold">제도적 보장을 위한 제언</span> (원문)</div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">국가</span><span class="serif-kr">의</span> <span class="sans-bold">적극적 보장</span> <span class="serif-kr">및</span> <span class="sans-bold">지원</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            학생자치권의 실질적 보장을 위하여 국가는 학생자치활동에 대한 부당한 제한을 배제하는 소극적 의무뿐만 아니라, 권리 행사의 실질적인 조건을 마련하는 적극적인 책무 역시 부담한다고 볼 수 있다. 이를 위하여 학생자치활동에 필요한 시간과 공간 및 재정적 지원을 제공하고, 학생자치기구의 운영과 민주적 의사결정에 관한 정보 및 교육적 지원이 이루어지도록 하여야 한다. 또한 학생자치권이 침해된 경우 학생들이 이에 대하여 이의를 제기하고 구제받을 수 있는 절차를 마련할 필요가 있다.
+                        </p>
+                    </div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">문서행정</span><span class="serif-kr">과</span> <span class="sans-bold">조직</span><span class="serif-kr">의</span> <span class="sans-bold">연속성</span>
+                        </h3>
+                        <p class="paper-paragraph">
+                            학생회의 고질적인 문제 중 하나는 뛰어난 역량을 가지는 학생회 구성원이 존재하더라도 그러한 역량과 운영 경험이 장기적으로 이어지기 어렵다는 것이다. 따라서 우수한 사례가 지속적으로 이어지고 후대 학생회가 선대 학생회의 시행착오를 반복하지 않도록, 학생회와 대의원회의 회의록, 사업 기획서 및 결과보고서, 학생회칙의 제·개정 과정과 주요 의사결정 내용을 체계적으로 작성하고 보존할 필요가 있다. 또한 학생회 임기의 종료에 앞서 공식적인 인수인계 절차를 마련함으로써 학생자치기구의 운영이 특정 학생의 개인적인 역량에만 의존하지 않도록 하여야 한다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER VII. 권장되는 활동에서 보장되는 권리로
+             ================================================================== -->
+        <section id="chapter-7" class="chapter-section tracked-section" data-label="Chapter VII. 권장되는 활동에서 보장되는 권리로">
+            <div class="chapter-inner">
+                <header class="chapter-header">
+                    <span class="chapter-roman">CHAPTER VII</span>
+                    <h2 class="chapter-title">
+                        <span class="sans-heavy">권장되는 활동</span><span class="serif-kr">에서</span> <span class="sans-heavy">보장되는 권리</span><span class="serif-kr">로</span>
+                    </h2>
+                    <p class="chapter-proposition">
+                        학생자치는 학교의 교육적 시혜에 따라 권장되는 부수적 활동이 아니라, 학생이 주체적으로 행사할 수 있는 권리로서 보호영역과 국가·학교의 보장의무, 개입의 한계 및 권리구제절차가 법률에 명시되어야 한다.
+                    </p>
+                </header>
+
+                <!-- 층위 2: 헌법적 보장 요청 vs 입법정책적 대안 비교 표 (헤어라인 매트릭스) -->
+                <div class="diagram-frame">
+                    <div class="diagram-header">
+                        <h3 class="diagram-caption-title">
+                            <span class="sans-bold">표 <span class="num">1.</span> 학생자치권의 법제화 층위 구별</span>: <span class="sans-bold">헌법적 보장 요청</span><span class="serif-kr">과</span> <span class="sans-bold">입법정책적 대안</span>
+                        </h3>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); border-top: 1px solid var(--border-strong);">
+                        <div style="padding: 24px 24px 24px 0; border-bottom: 1px solid var(--border-hairline);">
+                            <div class="sans-bold" style="font-size: 0.95rem; margin-bottom: 12px;">1. 헌법적 보장 요청 및 법률 명문화의 핵심 요소</div>
+                            <p style="font-size: 0.92rem; line-height: 1.8; margin: 0; color: var(--text-secondary);">
+                                현행 「초·중등교육법」 제17조의 ‘권장·보호’ 규정을 넘어, ① 학생자치권의 보호영역, ② 국가 및 학교의 소극적·적극적 보장의무, ③ 학교·교사 개입의 법적 한계 및 사유 제시 의무, ④ 권리 침해 시 구제절차를 법률 수준에서 명시하는 방향이다.
+                            </p>
+                        </div>
+                        <div style="padding: 24px 0 24px 24px; border-left: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline);">
+                            <div class="sans-bold" style="font-size: 0.95rem; margin-bottom: 12px;">2. 구체적 제도 설계를 위한 입법정책적 대안</div>
+                            <p style="font-size: 0.92rem; line-height: 1.8; margin: 0; color: var(--text-secondary);">
+                                한 학기 임기 단축 및 재선 허용, 학생회장과 대의원회 의장 분리, 학생자치감사·조사 및 소환절차 도입, 회의록·예산 공개와 인수인계 절차 등은 학교급과 공동체 여건에 따라 구체화할 수 있는 입법정책적·학칙 개혁 대안이다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 층위 3: 원문 -->
+                <div class="verbatim-wrapper">
+                    <div class="verbatim-section-label"><span class="sans-bold">제도적 보장을 위한 제언</span> (원문)</div>
+
+                    <div class="subsection-block">
+                        <h3 class="subsection-title">
+                            <span class="sans-bold">학생자치권</span><span class="serif-kr">의</span> <span class="sans-bold">법률적 명문화</span>
+                        </h3>
+
+                        <div class="statute-block">
+                            <span class="sans-bold">현행 「초·중등교육법」 제17조(학생자치활동)</span><br>
+                            학생의 자치활동은 권장·보호되며, 그 조직 및 운영에 관한 기본적인 사항은 학칙으로 정한다.
+                        </div>
+
+                        <p class="paper-paragraph">
+                            현행 「초·중등교육법」 제17조는 학생의 자치활동을 권장·보호하도록 규정하고 있으나, 학생자치권의 구체적인 내용과 국가 및 학교의 보장의무를 충분히 명시하고 있지는 아니하다. 따라서 학생자치는 학교의 교육적 필요에 따라 권장되는 활동에 그치는 것이 아니라, 학생이 주체적으로 행사할 수 있는 권리로서 법률에 명시되어야 한다. 법률에는 학생자치권의 보호영역, 국가 및 학교의 보장의무, 학생자치활동에 대한 개입의 한계 및 권리구제절차를 규정할 필요가 있다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             EPILOGUE. 학생자치권
+             (새로운 설명이나 그래픽 없이 충분한 여백과 거대한 타이포그래피로 두 문장만 제시)
+             ================================================================== -->
+        <section id="epilogue" class="epilogue-section tracked-section" data-label="Epilogue. 학생자치권">
+            <div class="epilogue-container">
+                <span class="epilogue-label">EPILOGUE · <span class="sans-bold" style="color:#000;">학생자치권</span></span>
+
+                <p class="epilogue-statement">
+                    <span class="serif-kr">“</span><span class="sans-heavy">학생</span><span class="serif-kr">은</span> <span class="sans-bold">장래의 민주시민</span><span class="serif-kr">으로서</span> <span class="sans-bold">민주주의를 학습하는 존재</span><span class="serif-kr">인 동시에,</span> <span class="sans-heavy">현재 자신이 속한 공동체의 운영에 참여할 권리를 가지는 주체</span><span class="serif-kr">이다.”</span>
+                </p>
+
+                <p class="epilogue-statement">
+                    <span class="serif-kr">“</span><span class="sans-heavy">학생자치</span><span class="serif-kr">는</span> <span class="sans-bold">미래의 민주주의를 위한 교육</span><span class="serif-kr">인 동시에</span> <span class="sans-heavy">현재의 민주주의를 실현하는 과정</span><span class="serif-kr">이다.”</span>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+         REFERENCES & TYPOGRAPHY COLOPHON
+         ====================================================================== -->
+    <footer id="references" class="references-section tracked-section" data-label="참고문헌 및 서체 표기">
+        <div class="ref-grid">
+            <div>
+                <h2 style="font-size: 1.15rem; margin: 0 0 18px 0; padding-bottom: 10px; border-bottom: 1px solid var(--border-strong);">
+                    <span class="sans-bold">참고문헌</span> <span class="serif-kr">및</span> <span class="sans-bold">관계 법령</span> (<span class="en">References</span>)
+                </h2>
+                <ul class="ref-list">
+                    <li>대한민국 「초·중등교육법」 제17조(학생자치활동).</li>
+                    <li>대한민국 「초·중등교육법 시행령」 제59조의4(학생의 의견청취 등).</li>
+                    <li class="en">Dahl, Robert A. (1989). <em>Democracy and Its Critics</em>. New Haven: Yale University Press.</li>
+                    <li class="en">Fearon, James D. (1999). “Electoral Accountability and the Control of Politicians: Selecting Good Types versus Sanctioning Poor Performance.” In A. Przeworski, S. C. Stokes, &amp; B. Manin (Eds.), <em>Democracy, Accountability, and Representation</em>. Cambridge University Press.</li>
+                    <li class="en">Hart, Roger A. (1992). <em>Children’s Participation: From Tokenism to Citizenship</em>. Innocenti Essays No. 4, UNICEF International Child Development Centre.</li>
+                    <li class="en">Lundy, Laura (2007). “‘Voice’ is not enough: conceptualising Article 12 of the United Nations Convention on the Rights of the Child.” <em>British Educational Research Journal</em>, 33(6), 927–942.</li>
+                    <li class="en">Manin, Bernard, Adam Przeworski, &amp; Susan C. Stokes (1999). “Elections and Representation.” In A. Przeworski, S. C. Stokes, &amp; B. Manin (Eds.), <em>Democracy, Accountability, and Representation</em>. Cambridge University Press.</li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 style="font-size: 1.15rem; margin: 0 0 18px 0; padding-bottom: 10px; border-bottom: 1px solid var(--border-strong);">
+                    <span class="sans-bold">편집</span> <span class="serif-kr">및</span> <span class="sans-bold">타이포그래피 표기</span> (<span class="en">Colophon</span>)
+                </h2>
+                <div class="colophon-note">
+                    <p style="margin-top: 0;">
+                        <span class="sans-bold" style="color: #000;">서체 구성 및 폴백(<span class="en">Fallback</span>) 안내:</span><br>
+                        본 디지털 연구보고서는 발표자료와의 시각적 일관성을 위하여 국문 본문 및 제목에 <span class="sans-bold" style="color:#000;">산돌고딕(<span class="en">Sandoll GothicNeo1</span>: 아주얇은·굵은·무거운)</span>과 <span class="serif-kr" style="color:#000;">송명(<span class="en">Song Myung</span>)</span>의 혼합 타이포그래피를, 영문 학술 개념·인용문 및 숫자에 <span class="en" style="color:#000;">Times New Roman</span>을 지정하였다.
+                    </p>
+                    <p>
+                        열람 단말기에 로컬 상용 서체(<span class="en">Sandoll GothicNeo1</span>)가 설치되어 있지 않은 환경에서도 가독성과 웨이트 대비가 유지되도록 <span class="en">CSS Custom Properties</span>를 통해 <span class="en">Noto Sans KR (200/300/700/900)</span> 및 <span class="en">Song Myung</span> 웹폰트 폴백이 자동 적용되며, 로컬 서체 설치 환경에서는 해당 서체가 최우선 렌더링된다.
+                    </p>
+                    <p style="margin-bottom: 0;">
+                        <span class="sans-bold" style="color: #000;">발표 모드 단축키:</span> <span class="en">← / →</span> (단계 이동), <span class="en">Space</span> (다음 단계), <span class="en">V</span> (핵심 명제·원문 전환), <span class="en">ESC</span> (발표 모드 종료).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         PRESENTATION MODE OVERLAY (강의실 대형 스크린 발표 시스템)
+         ====================================================================== -->
+    <div id="presentation-stage" role="dialog" aria-modal="true" aria-label="연구보고서 발표 모드">
+        <div class="pres-top-bar">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <span class="sans-bold">학생자치권의 헌법적 검토</span>
+                <select id="pres-chapter-jump" class="pres-chapter-select" aria-label="발표 챕터 직접 이동">
+                    <!-- JS로 슬라이드 그룹 채움 -->
+                </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <button type="button" id="pres-toggle-view-btn" class="pres-btn">원문 보기 전환 (<span class="en">V</span>)</button>
+                <button type="button" id="exit-presentation-btn" class="pres-btn">발표 종료 (<span class="en">ESC</span>)</button>
+            </div>
+        </div>
+
+        <div class="pres-main-viewport" id="pres-viewport">
+            <!-- JS로 현재 발표 슬라이드 렌더링 -->
+        </div>
+
+        <div class="pres-bottom-bar">
+            <div id="pres-position-indicator" class="en" style="font-size: 0.95rem; font-weight: 700;">
+                Prologue · 1 / 1
+            </div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">
+                방향키(<span class="en">← / →</span>) 또는 <span class="en">Space</span> 이동 · <span class="en">ESC</span> 종료
+            </div>
+            <div class="pres-nav-group">
+                <button type="button" id="pres-prev-btn" class="pres-btn">← 이전</button>
+                <button type="button" id="pres-next-btn" class="pres-btn">다음 →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         MODULAR APPLICATION LOGIC (Vanilla JS — Zero External Runtime Dependency)
+         ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ------------------------------------------------------------------
+               MODULE 1: READING PROGRESS & CHAPTER TRACKING
+               ------------------------------------------------------------------ */
+            const progressEl = document.getElementById('reading-progress');
+            const chapterLabelEl = document.getElementById('current-chapter-label');
+            const trackedSections = document.querySelectorAll('.tracked-section');
+
+            function handleScroll() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                progressEl.style.width = `${pct}%`;
+
+                let current = trackedSections[0];
+                trackedSections.forEach(sec => {
+                    if (sec.getBoundingClientRect().top <= 160) {
+                        current = sec;
+                    }
+                });
+
+                if (current) {
+                    chapterLabelEl.textContent = current.getAttribute('data-label');
+                }
+            }
+
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            handleScroll();
+
+            /* ------------------------------------------------------------------
+               MODULE 2: INDEX DRAWER & INLINE ACADEMIC FOOTNOTES
+               ------------------------------------------------------------------ */
+            const indexOverlay = document.getElementById('chapter-index-overlay');
+            const toggleIndexBtn = document.getElementById('toggle-index-btn');
+            const indexLinks = document.querySelectorAll('.index-link');
+
+            toggleIndexBtn.addEventListener('click', () => {
+                const isOpen = indexOverlay.classList.toggle('open');
+                toggleIndexBtn.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            indexLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    indexOverlay.classList.remove('open');
+                    toggleIndexBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // 인라인 학술 각주 토글
+            const fnRefs = document.querySelectorAll('.fn-ref');
+            const fnCloseBtns = document.querySelectorAll('.fn-close-btn');
+            const toggleAllFnBtn = document.getElementById('toggle-all-footnotes-btn');
+            let allFnExpanded = false;
+
+            fnRefs.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-fn');
+                    const drawer = document.getElementById(targetId);
+                    if (!drawer) return;
+                    const isOpen = drawer.classList.toggle('open');
+                    btn.setAttribute('aria-expanded', String(isOpen));
+                });
+            });
+
+            fnCloseBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-close-fn');
+                    const drawer = document.getElementById(targetId);
+                    if (drawer) drawer.classList.remove('open');
+                    const ref = document.querySelector(`.fn-ref[data-fn="${targetId}"]`);
+                    if (ref) ref.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            toggleAllFnBtn.addEventListener('click', () => {
+                allFnExpanded = !allFnExpanded;
+                document.querySelectorAll('.inline-footnote-drawer').forEach(d => {
+                    d.classList.toggle('open', allFnExpanded);
+                });
+                fnRefs.forEach(r => r.setAttribute('aria-expanded', String(allFnExpanded)));
+                toggleAllFnBtn.textContent = allFnExpanded ? '각주 전체 접기' : '각주 전체 펼침';
+            });
+
+            /* ------------------------------------------------------------------
+               MODULE 3: DIAGRAM 7.1 (권한과 인적 구성의 중첩 SVG 인터랙션)
+               ------------------------------------------------------------------ */
+            const ch1StepsData = [
+                {
+                    stage: '단계 1. 기능적 분화',
+                    text: '원칙적으로 학생회는 사업을 집행하는 기구이고, 대의원회는 학생회 사무를 심의·의결하고 집행 결과를 평가하는 기구로서 기능적으로 분화된다. 그러나 구체적 권한 규정이 없으면 견제는 형식에 그친다.',
+                    presSub: '집행 사무 총괄 및 임원 임명권',
+                    offSub: '각 부서 집행 사무 담당',
+                    chairTitle: '대의원회 의장',
+                    chairSub: '회의 주재 및 안건 처리 운영',
+                    chairStroke: '1',
+                    delTitle: '대의원회 구성원',
+                    delSub: '학생회 사무 심의·의결 및 평가',
+                    delStroke: '1',
+                    topLine: { d: '4,4', label: '기능적 분화', x1: 356, x2: 500 },
+                    botLine: { d: 'none', label: '심의·견제', x1: 504, x2: 360 }
+                },
+                {
+                    stage: '단계 2. 학생회장의 대의원회 의장 겸직',
+                    text: '집행부의 수반인 학생회장이 학생회 사무를 심의·의결하는 대의원회의 의장까지 겸직하는 경우, 자신의 업무 수행을 평가하여야 할 기구의 운영에도 직접 관여하게 된다.',
+                    presSub: '집행 사무 총괄 + 대의원회 의장 겸직',
+                    offSub: '각 부서 집행 사무 담당',
+                    chairTitle: '대의원회 의장 (= 학생회장)',
+                    chairSub: '자기 업무 평가 기구 운영에 관여',
+                    chairStroke: '2.5',
+                    delTitle: '대의원회 구성원',
+                    delSub: '의장 주재 하에 심의·의결 진행',
+                    delStroke: '1',
+                    topLine: { d: 'none', label: '의장 겸직 (동일인)', x1: 356, x2: 500 },
+                    botLine: { d: '4,4', label: '독립성 제약', x1: 504, x2: 360 }
+                },
+                {
+                    stage: '단계 3. 학생회 임원들의 당연직 대의원 겸직',
+                    text: '학생회장이 임명한 학생회 임원들이 당연직 대의원을 겸직하는 경우, 학생회의 집행을 평가하고 심의하여야 할 대의원회의 구성원 중 일부가 해당 집행의 주체가 된다.',
+                    presSub: '집행 사무 총괄 + 대의원회 의장 겸직',
+                    offSub: '임명직 임원 + 당연직 대의원 겸직',
+                    chairTitle: '대의원회 의장 (= 학생회장)',
+                    chairSub: '집행부 수반이 의결기구 의장 겸임',
+                    chairStroke: '2.5',
+                    delTitle: '대의원회 구성원 (인적 중첩)',
+                    delSub: '집행 주체가 심의·평가 주체 겸직',
+                    delStroke: '2.5',
+                    topLine: { d: 'none', label: '의장 겸직', x1: 356, x2: 500 },
+                    botLine: { d: 'none', label: '당연직 대의원 겸직', x1: 356, x2: 500 }
+                },
+                {
+                    stage: '단계 4. 독립적인 심의 및 평가의 제약 가능성',
+                    text: '인사권이 학생회장에게 집중된 상태에서 인적 구성이 중첩되면 특정 집단의 영향력이 대의원회 의사결정에까지 미치게 되며, 학생회에 비판적인 의견이 자유롭게 제시·논의되기 어려워진다.',
+                    presSub: '인사권 및 의결기구 운영 영향력 집중',
+                    offSub: '선발 기준 미비 시 인적 편중 우려',
+                    chairTitle: '대의원회 의장 (집행부 겸직)',
+                    chairSub: '비판적 안건 상정 및 논의 제약 우려',
+                    chairStroke: '2.5',
+                    delTitle: '대의원회 (형식적 심의 우려)',
+                    delSub: '자료제출·업무보고 요구 권한 미비',
+                    delStroke: '2.5',
+                    topLine: { d: 'none', label: '이해충돌 구조', x1: 356, x2: 500 },
+                    botLine: { d: '4,4', label: '견제 기능 약화', x1: 504, x2: 360 }
+                },
+                {
+                    stage: '단계 5. 의장 분리 및 자치감사·소환제 개선 구조',
+                    text: '학생회장과 대의원회 의장을 분리하고 당연직 겸직을 재검토한다. 대의원회는 정기적 학생자치감사·학생자치조사제도를 통해 업무 수행을 설명받고 평가하며, 해임·소환절차로 책임성을 확보한다.',
+                    presSub: '집행권 전담 · 정기 업무보고 의무',
+                    offSub: '공개 모집·선발 · 대의원 겸직 배제',
+                    chairTitle: '독립된 대의원회 의장',
+                    chairSub: '학생회장과 분리 · 독립적 회의 운영',
+                    chairStroke: '1.5',
+                    delTitle: '대의원회 (실질적 심의·견제 기구)',
+                    delSub: '자치감사·조사권 및 해임·소환절차',
+                    delStroke: '1.5',
+                    topLine: { d: 'none', label: '권한 명확화 · 분리', x1: 504, x2: 360 },
+                    botLine: { d: 'none', label: '자치감사·조사·소환', x1: 504, x2: 360 }
+                }
+            ];
+
+            const ch1Btns = document.querySelectorAll('[data-ch1-step]');
+            function renderCh1Step(idx) {
+                const d = ch1StepsData[idx];
+                document.getElementById('ch1-pres-sub').textContent = d.presSub;
+                document.getElementById('ch1-off-sub').textContent = d.offSub;
+                document.getElementById('ch1-chair-title').textContent = d.chairTitle;
+                document.getElementById('ch1-chair-sub').textContent = d.chairSub;
+                document.getElementById('ch1-chair-box').setAttribute('stroke-width', d.chairStroke);
+                document.getElementById('ch1-del-title').textContent = d.delTitle;
+                document.getElementById('ch1-del-sub').textContent = d.delSub;
+                document.getElementById('ch1-del-box').setAttribute('stroke-width', d.delStroke);
+
+                const topLine = document.getElementById('ch1-top-line');
+                topLine.setAttribute('x1', d.topLine.x1);
+                topLine.setAttribute('x2', d.topLine.x2);
+                topLine.setAttribute('stroke-dasharray', d.topLine.d);
+                document.getElementById('ch1-top-label').textContent = d.topLine.label;
+
+                const botLine = document.getElementById('ch1-bot-line');
+                botLine.setAttribute('x1', d.botLine.x1);
+                botLine.setAttribute('x2', d.botLine.x2);
+                botLine.setAttribute('stroke-dasharray', d.botLine.d);
+                document.getElementById('ch1-bot-label').textContent = d.botLine.label;
+
+                document.getElementById('ch1-exp-stage').textContent = d.stage;
+                document.getElementById('ch1-exp-text').textContent = d.text;
+
+                ch1Btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+            }
+
+            ch1Btns.forEach(btn => {
+                btn.addEventListener('click', () => renderCh1Step(Number(btn.getAttribute('data-ch1-step'))));
+            });
+
+            /* ------------------------------------------------------------------
+               MODULE 4: DIAGRAM 7.2 (선거와 정치적 책임성 SVG 인터랙션)
+               ------------------------------------------------------------------ */
+            const ch2Btns = document.querySelectorAll('[data-ch2-mode]');
+            ch2Btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const mode = btn.getAttribute('data-ch2-mode');
+                    ch2Btns.forEach(b => b.classList.toggle('active', b === btn));
+
+                    const fbPath = document.getElementById('ch2-feedback-path');
+                    const sBox = document.getElementById('ch2-sanction-box');
+                    const sTitle = document.getElementById('ch2-sanction-title');
+                    const sSub = document.getElementById('ch2-sanction-sub');
+
+                    if (mode === 'current') {
+                        document.getElementById('ch2-node1-sub').textContent = '특정 학년 제한된 피선거권';
+                        document.getElementById('ch2-node2-sub').textContent = '차기 선거 의식 유인 약화';
+                        fbPath.setAttribute('stroke', '#888888');
+                        fbPath.setAttribute('stroke-dasharray', '5,5');
+                        fbPath.removeAttribute('marker-end');
+                        sBox.setAttribute('stroke', '#888888');
+                        sBox.setAttribute('stroke-dasharray', '4,4');
+                        sTitle.setAttribute('fill', '#555555');
+                        sTitle.textContent = '사후적 선거 제재(Sanctioning) 단절';
+                        sSub.textContent = '재선 기회 부재 → 재선·낙선으로 연결 불가';
+                        document.getElementById('ch2-exp-label').textContent = '현행 구조 분석';
+                        document.getElementById('ch2-exp-text').textContent = '재선이 불가능한 단임제에서도 정기적 보고나 평판 등 모든 정치적 책임성이 완전히 소멸하는 것은 아니나, 유권자인 학생들이 대표자의 업무 수행 평가를 후속 선거에서의 재선 또는 낙선이라는 직접적 제재(Sanctioning)로 연결할 수 있는 제도적 경로가 차단된다.';
+                    } else {
+                        document.getElementById('ch2-node1-sub').textContent = '전 학년 피선거권 · 한 학기 주기';
+                        document.getElementById('ch2-node2-sub').textContent = '공약 이행 및 학생 이익 고려 유인';
+                        fbPath.setAttribute('stroke', '#000000');
+                        fbPath.setAttribute('stroke-dasharray', 'none');
+                        fbPath.setAttribute('marker-end', 'url(#arrow-solid)');
+                        sBox.setAttribute('stroke', '#000000');
+                        sBox.setAttribute('stroke-dasharray', 'none');
+                        sTitle.setAttribute('fill', '#000000');
+                        sTitle.textContent = '사후적 책임성 확보 순환 연결';
+                        sSub.textContent = '후속 선거(재선·낙선) 및 업무평가·감사·해임';
+                        document.getElementById('ch2-exp-label').textContent = '개선 제언 분석';
+                        document.getElementById('ch2-exp-text').textContent = '한 학기 임기 단축·전 학년 피선거권 보장·재선 허용을 통해 평가를 후속 선거에 반영하며, 재선 허용이 어려운 경우에도 정기적 업무보고·학생 업무평가·대의원회 감사 및 해임절차를 통해 책임성을 확보한다.';
+                    }
+                });
+            });
+
+            /* ------------------------------------------------------------------
+               MODULE 5: DIAGRAM 7.3 (Hart 1992 참여사다리 탐색기)
+               ------------------------------------------------------------------ */
+            const hartLadderData = [
+                { rung: 8, group: '참여의 정도 (Degrees of Participation)', title: '8단계. 학생 주도 및 교사와의 의사결정 공유', desc: '학생들이 스스로 의제를 발굴하고 기획하며, 교사·학교 운영진과 대등한 주체로서 공동으로 의사결정을 내리는 단계이다.', dahl: '학생이 의제 설정권과 최종 결정 과정에 실질적으로 참여한다.' },
+                { rung: 7, group: '참여의 정도 (Degrees of Participation)', title: '7단계. 학생 주도 및 자율적 실행', desc: '학생자치기구가 연간 일정, 예산, 교내 행사를 자율적으로 기획하고 실행하며 교사는 행정적·교육적 지원에 머무른다.', dahl: '의제의 발의부터 집행까지 학생자치기구의 자율적 통제가 이루어진다.' },
+                { rung: 6, group: '참여의 정도 (Degrees of Participation)', title: '6단계. 교사 발의 및 학생과의 결정 공유', desc: '교사나 학교 측이 사안을 제안하더라도 구체적 기획과 최종 의결 과정에 학생들이 실질적 결정권을 행사한다.', dahl: '최초 발의는 교사가 하였으나 의제의 구체화와 결정권이 공유된다.' },
+                { rung: 5, group: '참여의 정도 (Degrees of Participation)', title: '5단계. 자문 및 정보 제공', desc: '학교가 학생들에게 충분한 정보를 제공하고 의견을 수렴하며, 그 의견이 어떻게 처리되었는지 피드백을 제공한다.', dahl: '의견 청취는 이루어지나 의제의 최종 결정권은 여전히 학교 측에 유보되어 있다.' },
+                { rung: 4, group: '참여의 정도 (Degrees of Participation)', title: '4단계. 역할 부여 및 안내', desc: '교사가 기획한 행사의 목적과 배경을 학생들에게 안내하고, 학생들이 그 취지를 이해한 상태에서 실행 역할을 맡는다.', dahl: '실행 과정의 이해는 있으나 의제 설정권은 교사에게 귀속된다.' },
+                { rung: 3, group: '비참여 (Non-participation)', title: '3단계. 형식적 참여 (Tokenism)', desc: '학생회와 대의원회라는 외형적 기구와 발언 기회가 주어지나, 실제 연간 일정과 주요 의제는 담당교사 주도로 이미 결정되어 있다.', dahl: '외형적 기구는 존재하나 실질적 의제 통제권이 결여된 상태이다.' },
+                { rung: 2, group: '비참여 (Non-participation)', title: '2단계. 장식적 참여 (Decoration)', desc: '학교 행사나 캠페인에 학생자치기구 구성원이 동원되지만, 활동의 의사결정 배경이나 목적에 학생들이 관여하지 못한다.', dahl: '학생자치기구가 학교 사업의 보조기구로 기능할 위험이 크다.' },
+                { rung: 1, group: '비참여 (Non-participation)', title: '1단계. 조작 (Manipulation)', desc: '학교나 교사가 미리 결정한 사항을 마치 학생들의 자발적 의견인 것처럼 포장하여 학생자치기구의 이름만 활용하는 단계이다.', dahl: '학생의 의사가 교사의 의사로 완전히 대체되는 상태이다.' }
+            ];
+
+            const hartListEl = document.getElementById('hart-ladder-list');
+            function selectHartRung(rungNum) {
+                const item = hartLadderData.find(d => d.rung === rungNum);
+                if (!item) return;
+
+                document.getElementById('hart-detail-category').textContent = item.group;
+                document.getElementById('hart-detail-title').textContent = item.title;
+                document.getElementById('hart-detail-desc').textContent = item.desc;
+                document.getElementById('hart-detail-dahl').textContent = item.dahl;
+
+                document.querySelectorAll('.hart-rung-btn').forEach(b => {
+                    const active = Number(b.getAttribute('data-rung')) === rungNum;
+                    b.style.backgroundColor = active ? '#000000' : '#FFFFFF';
+                    b.style.color = active ? '#FFFFFF' : '#000000';
+                    b.style.fontWeight = active ? '700' : '300';
+                });
+            }
+
+            hartLadderData.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'hart-rung-btn';
+                btn.setAttribute('data-rung', item.rung);
+                btn.style.cssText = 'display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; padding: 10px 14px; border: none; border-bottom: 1px solid #E0E0E0; background: #FFFFFF; color: #000000; font-family: var(--font-sans-thin); font-size: 0.86rem; cursor: pointer;';
+                const tag = item.rung <= 3 ? '비참여 영역' : '참여 영역';
+                btn.innerHTML = `<span><span class="en">${item.rung}.</span> ${item.title.split('. ')[1]}</span><span style="font-size: 0.74rem; opacity: 0.7;">${tag}</span>`;
+                btn.addEventListener('click', () => selectHartRung(item.rung));
+                hartListEl.appendChild(btn);
+            });
+            selectHartRung(3);
+
+            /* ------------------------------------------------------------------
+               MODULE 6: DIAGRAM 7.5 (의사결정 6단계 절차 흐름도)
+               ------------------------------------------------------------------ */
+            const ch4FlowData = [
+                { num: '1', label: '안건 발의', detail: '학생회 임원뿐 아니라 일반 학생과 대의원이 자율적으로 공동체 현안을 공식 안건으로 발의할 수 있는 절차를 보장한다.' },
+                { num: '2', label: '소관 기구 검토', detail: '발의된 안건의 형식적 요건과 관련 규정을 소관 기구가 검토하여 대의원회 상정을 준비한다.' },
+                { num: '3', label: '사전 공지·의견수렴', detail: '회의에 앞서 안건과 관련 정보를 전체 학생에게 공지하고, 학생들의 의견을 사전에 수렴하여 토론의 기초 자료로 삼는다.' },
+                { num: '4', label: '토론 및 의결', detail: '발언권·발언 순서·표결 절차 및 소수의견의 기록 등 회의 운영 규칙에 따라 자유롭고 평등한 토론과 의결을 진행한다.' },
+                { num: '5', label: '의결 내용 공개', detail: '일반 학생들이 의사결정 과정을 확인할 수 있도록 대의원회 회의록과 의결 내용을 원칙적으로 공개한다.' },
+                { num: '6', label: '집행 및 결과보고', detail: '의결된 사항의 집행 경과와 예산 사용 내역, 공약 이행 정도를 정기적인 업무보고 및 브리핑을 통해 학생들에게 보고한다.' }
+            ];
+
+            const ch4Group = document.getElementById('ch4-nodes-group');
+            function selectCh4Node(idx) {
+                const item = ch4FlowData[idx];
+                document.getElementById('ch4-exp-stage').textContent = `${item.num}단계. ${item.label}`;
+                document.getElementById('ch4-exp-text').textContent = item.detail;
+
+                document.querySelectorAll('.ch4-node-rect').forEach((rect, i) => {
+                    rect.setAttribute('fill', i === idx ? '#000000' : '#FFFFFF');
+                });
+                document.querySelectorAll('.ch4-node-text').forEach((txt, i) => {
+                    txt.setAttribute('fill', i === idx ? '#FFFFFF' : '#000000');
+                });
+            }
+
+            ch4FlowData.forEach((item, idx) => {
+                const x = 15 + idx * 147;
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.style.cursor = 'pointer';
+
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', x);
+                rect.setAttribute('y', 22);
+                rect.setAttribute('width', 132);
+                rect.setAttribute('height', 66);
+                rect.setAttribute('fill', idx === 0 ? '#000000' : '#FFFFFF');
+                rect.setAttribute('stroke', '#000000');
+                rect.setAttribute('stroke-width', '1');
+                rect.classList.add('ch4-node-rect');
+
+                const numTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                numTxt.setAttribute('x', x + 66);
+                numTxt.setAttribute('y', 46);
+                numTxt.setAttribute('text-anchor', 'middle');
+                numTxt.setAttribute('font-size', '11');
+                numTxt.setAttribute('font-family', 'Times New Roman');
+                numTxt.setAttribute('fill', idx === 0 ? '#FFFFFF' : '#000000');
+                numTxt.textContent = `STEP 0${item.num}`;
+                numTxt.classList.add('ch4-node-text');
+
+                const labelTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                labelTxt.setAttribute('x', x + 66);
+                labelTxt.setAttribute('y', 68);
+                labelTxt.setAttribute('text-anchor', 'middle');
+                labelTxt.setAttribute('font-size', '12.5');
+                labelTxt.setAttribute('font-weight', '700');
+                labelTxt.setAttribute('fill', idx === 0 ? '#FFFFFF' : '#000000');
+                labelTxt.textContent = item.label;
+                labelTxt.classList.add('ch4-node-text');
+
+                g.appendChild(rect);
+                g.appendChild(numTxt);
+                g.appendChild(labelTxt);
+                g.addEventListener('click', () => selectCh4Node(idx));
+                ch4Group.appendChild(g);
+            });
+
+            /* ------------------------------------------------------------------
+               MODULE 7: DIAGRAM 7.4 (Lundy 2007 피청취권 4요소 모델)
+               ------------------------------------------------------------------ */
+            const lundyData = [
+                { en: 'Space', ko: '안전한 표현 공간', status: '현행 시행령: 조건부 개방', desc: '학생들이 학교생활과 관련된 자신의 견해를 두려움 없이 자유롭게 형성하고 표현할 수 있는 제도적·물리적 기회가 먼저 보장되어야 한다.' },
+                { en: 'Voice', ko: '의견 표명의 촉진', status: '현행 시행령: 필요시 제한적 청취', desc: '학생대표와 일반 학생이 충분한 정보를 바탕으로 자신의 의사를 명확히 정리하여 표명할 수 있도록 지원되어야 한다.' },
+                { en: 'Audience', ko: '결정권자의 의무적 경청', status: '개선 제언: 원칙적 의무화', desc: '「초·중등교육법 시행령」 제59조의4와 같이 학교운영위원회의 재량적 필요성 판단에 의존하지 않고, 학생생활 관련 사항에 대한 의견청취를 원칙적으로 의무화해야 한다.' },
+                { en: 'Influence', ko: '정당한 비중 고려 및 설명', status: '개선 제언: 불수용 시 이유 설명', desc: '청취된 학생 의견은 의사결정에서 정당한 비중으로 고려되어야 하며, 수용하지 않는 경우에도 해당 판단의 이유와 처리 결과를 학생들에게 설명해야 한다.' }
+            ];
+
+            const lundyGroup = document.getElementById('ch5-lundy-group');
+            const lundyBtns = document.querySelectorAll('[data-lundy-idx]');
+
+            function renderLundy(activeIdx) {
+                lundyGroup.innerHTML = '';
+                lundyData.forEach((item, idx) => {
+                    const x = 20 + idx * 210;
+                    const isActive = idx === activeIdx;
+
+                    if (idx < 3) {
+                        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                        line.setAttribute('x1', x + 190);
+                        line.setAttribute('y1', 95);
+                        line.setAttribute('x2', x + 210);
+                        line.setAttribute('y2', 95);
+                        line.setAttribute('stroke', '#000000');
+                        line.setAttribute('stroke-width', '1');
+                        lundyGroup.appendChild(line);
+                    }
+
+                    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                    g.style.cursor = 'pointer';
+
+                    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    rect.setAttribute('x', x);
+                    rect.setAttribute('y', 25);
+                    rect.setAttribute('width', 190);
+                    rect.setAttribute('height', 140);
+                    rect.setAttribute('fill', isActive ? '#000000' : '#FFFFFF');
+                    rect.setAttribute('stroke', '#000000');
+                    rect.setAttribute('stroke-width', isActive ? '2' : '1');
+
+                    const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    t1.setAttribute('x', x + 95);
+                    t1.setAttribute('y', 62);
+                    t1.setAttribute('text-anchor', 'middle');
+                    t1.setAttribute('font-family', 'Times New Roman');
+                    t1.setAttribute('font-style', 'italic');
+                    t1.setAttribute('font-size', '18');
+                    t1.setAttribute('fill', isActive ? '#FFFFFF' : '#000000');
+                    t1.textContent = `${idx + 1}. ${item.en}`;
+
+                    const t2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    t2.setAttribute('x', x + 95);
+                    t2.setAttribute('y', 92);
+                    t2.setAttribute('text-anchor', 'middle');
+                    t2.setAttribute('font-size', '13.5');
+                    t2.setAttribute('font-weight', '700');
+                    t2.setAttribute('fill', isActive ? '#FFFFFF' : '#000000');
+                    t2.textContent = item.ko;
+
+                    const t3 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    t3.setAttribute('x', x + 95);
+                    t3.setAttribute('y', 132);
+                    t3.setAttribute('text-anchor', 'middle');
+                    t3.setAttribute('font-size', '11');
+                    t3.setAttribute('fill', isActive ? '#E0E0E0' : '#666666');
+                    t3.textContent = item.status;
+
+                    g.appendChild(rect);
+                    g.appendChild(t1);
+                    g.appendChild(t2);
+                    g.appendChild(t3);
+                    g.addEventListener('click', () => renderLundy(idx));
+                    lundyGroup.appendChild(g);
+                });
+
+                const current = lundyData[activeIdx];
+                document.getElementById('ch5-exp-title').textContent = `${activeIdx + 1}. ${current.en} (${current.ko})`;
+                document.getElementById('ch5-exp-text').textContent = current.desc;
+                lundyBtns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+            }
+
+            lundyBtns.forEach(btn => {
+                btn.addEventListener('click', () => renderLundy(Number(btn.getAttribute('data-lundy-idx'))));
+            });
+            renderLundy(0);
+
+            /* ------------------------------------------------------------------
+               MODULE 8: PRESENTATION MODE (LECTURE / LARGE SCREEN SYSTEM)
+               ------------------------------------------------------------------ */
+            const slides = [
+                {
+                    chapter: 'Prologue',
+                    pos: 'Prologue · 1 / 1',
+                    titleHTML: '<span class="sans-heavy">학생자치</span><span class="serif-kr">는 얼마나</span> <span class="sans-heavy">자치적</span><span class="serif-kr">인가?</span>',
+                    summaryHTML: '헌법 해석을 통해 학생자치권의 헌법적 근거와 보호영역을 도출하더라도, 학교 현장의 제도와 운영 구조가 이를 뒷받침하지 못한다면 그 권리는 선언적 수준에 머무를 위험이 있다.',
+                    verbatimHTML: '본 연구의 후속 검토는 현행 학생자치제도가 직면한 구조적 한계를 진단하고, 학생자치권이 학교 공동체 내에서 실질적으로 작동하기 위한 법적·제도적 보장의 방향을 모색한다.'
+                },
+                {
+                    chapter: 'Chapter I',
+                    pos: 'I / VII · 1 / 2 (진단)',
+                    titleHTML: '<span class="sans-heavy">견제</span><span class="serif-kr">받지 않는</span> <span class="sans-heavy">권력</span>',
+                    summaryHTML: '• 대의원회의 자료제출·업무보고 요구 및 집행 평가 권한 미비<br>• 학생회 임원의 당연직 대의원 겸직 및 학생회장의 대의원회 의장 겸직으로 인한 인적 중첩<br>• 선발 기준 미비와 학년 제한으로 인한 작은 사회 내 권력 및 참여 기회의 편중',
+                    verbatimHTML: '학생회장이 임명한 학생회 임원들이 당연직 대의원을 겸직하는 경우, 학생회의 집행을 평가하고 심의하여야 할 대의원회의 구성원 중 일부가 해당 집행의 주체가 된다. 특히 학생회장이 대의원회 의장까지 겸직하는 경우 자신의 업무 수행을 평가하여야 할 기구의 운영에도 관여하게 된다.'
+                },
+                {
+                    chapter: 'Chapter I',
+                    pos: 'I / VII · 2 / 2 (제언)',
+                    titleHTML: '<span class="sans-heavy">권한</span><span class="serif-kr">의</span> <span class="sans-heavy">명확화</span><span class="serif-kr">와</span> <span class="sans-heavy">민주적 견제</span>',
+                    summaryHTML: '• 학생회장과 대의원회 의장 분리 및 임원의 당연직 대의원 겸직 재검토<br>• 학생자치감사 및 학생자치조사제도 도입, 학생대표 해임·소환절차 마련<br>• 학생회 임원 모집·선발 절차 공개, 기준 사전 공지 및 불합리한 학년 제한 최소화',
+                    verbatimHTML: '특히 학생자치감사제도는 학생회에 대한 불신을 전제로 운영되는 것이 아니라, 학생회가 자신의 업무 수행에 대하여 학생들에게 설명하고 대의원회가 그 결과를 평가하는 정기적인 절차로서 운영되어야 한다.'
+                },
+                {
+                    chapter: 'Chapter II',
+                    pos: 'II / VII · 1 / 2 (진단)',
+                    titleHTML: '<span class="sans-heavy">선거</span><span class="serif-kr">는 있으나</span> <span class="sans-heavy">심판</span><span class="serif-kr">은 없다</span>',
+                    summaryHTML: '• 선거는 선별(<span class="en-italic">Selection</span>)과 사후적 평가·제재(<span class="en-italic">Sanctioning</span>)를 통해 정치적 책임성을 확보(<span class="en">Fearon, 1999; Manin et al., 1999</span>)<br>• 피선거권의 특정 학년 제한 및 재선 제한으로 사후 평가를 재선·낙선으로 연결하는 경로 제약',
+                    verbatimHTML: '학생회장의 피선거권이 특정 학년으로 제한되고 재선의 기회가 존재하지 않는 학생자치제도에서는 선거의 이러한 기능이 제한된다. 학생들은 선출된 학생회장의 업무 수행을 평가할 수는 있으나, 그 평가를 현직 대표자의 재선 또는 낙선이라는 결과로 직접 연결할 수 없기 때문이다.'
+                },
+                {
+                    chapter: 'Chapter II',
+                    pos: 'II / VII · 2 / 2 (제언)',
+                    titleHTML: '<span class="sans-heavy">선거제도</span><span class="serif-kr">의</span> <span class="sans-heavy">개선</span>',
+                    summaryHTML: '• 임기 및 선거 주기의 한 학기 단축, 원칙적 전 학년 피선거권 보장, 재선 허용<br>• 재선 허용이 어려운 경우: 정기적 업무보고, 학생 업무평가, 대의원회 감사 및 해임절차 등 대체적 책임성 확보수단 마련',
+                    verbatimHTML: '재선을 원하는 학생대표는 학생들의 이익을 고려하고 공약 사항을 충실히 이행할 유인을 가지게 된다. 다만 재선을 허용하기 어려운 경우에는 정기적인 업무보고, 학생들에 의한 업무평가, 대의원회의 감사 및 해임절차 등 선거 이외의 민주적 책임성 확보수단을 마련할 필요가 있다.'
+                },
+                {
+                    chapter: 'Chapter III',
+                    pos: 'III / VII · 1 / 1',
+                    titleHTML: '<span class="sans-heavy">학생</span><span class="serif-kr">의?</span> <span class="sans-heavy">학생</span><span class="serif-kr">에 의한?</span>',
+                    summaryHTML: '• <span class="en">Hart(1992)</span>의 참여사다리와 <span class="en">Dahl</span>의 의제 통제(<span class="en-italic">Control of the Agenda</span>) 관점<br>• 담당교사 주도의 일정·행사·의제 설정으로 인한 학생자치의 형식화 및 보조기구화 경계<br>• 학생회칙 제·개정 주체적 참여 및 교사 개입 시 명확한 근거·사유 제시 의무',
+                    verbatimHTML: '학교 및 담당교사는 학생자치활동에 필요한 교육적·행정적 지원을 제공하되, 학생자치기구의 의사결정 과정에서 학생들의 의사를 자신의 의사로 대체하여서는 아니 된다. 학교와 교사의 개입이 필요한 경우에도 그 근거와 사유가 명확하게 제시되어야 한다.'
+                },
+                {
+                    chapter: 'Chapter IV',
+                    pos: 'IV / VII · 1 / 1',
+                    titleHTML: '<span class="sans-heavy">의견</span><span class="serif-kr">은 어떻게</span> <span class="sans-heavy">결정</span><span class="serif-kr">이 되는가?</span>',
+                    summaryHTML: '• 안건 발의 → 소관 기구 검토 → 회의 전 공지 및 의견수렴 → 토론 및 의결 → 의결 내용 공개 → 집행 및 결과보고<br>• 발언권·표결 절차·소수의견 기록 등 회의 규칙 확립<br>• 공약 이행률·예산 사용 내역 정기 브리핑 및 대의원회 회의록 원칙적 공개',
+                    verbatimHTML: '발의된 안건은 소관 기구의 검토를 거쳐 회의에 앞서 공지하고, 학생들의 의견수렴을 거친 후 대의원회의 토론 및 의결이 이루어지도록 하여야 한다. 의결 이후에는 그 내용을 공개하고 집행 및 결과보고가 이루어지도록 한다.'
+                },
+                {
+                    chapter: 'Chapter V',
+                    pos: 'V / VII · 1 / 1',
+                    titleHTML: '<span class="sans-heavy">학교</span><span class="serif-kr">의</span> <span class="sans-heavy">당사자</span><span class="serif-kr">는 누구인가?</span>',
+                    summaryHTML: '• 「초·중등교육법 시행령」 제59조의4의 한계: 학교운영위원회의 재량적 필요성 판단에 의존<br>• <span class="en">Lundy(2007)</span> 모델: <span class="en-italic">Space → Voice → Audience → Influence</span><br>• 학생생활 직접 영향 사안의 의견청취 의무화, 정당한 비중 고려, 불수용 시 판단 이유·처리 결과 설명',
+                    verbatimHTML: '의견을 표명할 기회와 그 의견이 실질적으로 고려되는 것은 구별되어야 하며(Lundy, 2007), 현행 제도만으로는 학생참여의 지속성과 실질성을 충분히 담보하기 어렵다.'
+                },
+                {
+                    chapter: 'Chapter VI',
+                    pos: 'VI / VII · 1 / 1',
+                    titleHTML: '<span class="sans-heavy">권리</span><span class="serif-kr">를 행사할 수 있는</span> <span class="sans-heavy">환경</span><span class="serif-kr">인가?</span>',
+                    summaryHTML: '• 입시 중심 교육환경의 시간 제약 및 자치 운영 정보 접근성 부족 극복<br>• 국가의 적극적 보장의무: 시간·공간·재정적 지원, 교육적 지원 및 권리구제절차 마련<br>• 문서행정과 조직의 연속성: 회의록·기획서·결과보고서 보존 및 임기 종료 전 공식 인수인계',
+                    verbatimHTML: '학생자치권의 실질적 보장을 위하여 국가는 학생자치활동에 대한 부당한 제한을 배제하는 소극적 의무뿐만 아니라, 권리 행사의 실질적인 조건을 마련하는 적극적인 책무 역시 부담한다고 볼 수 있다.'
+                },
+                {
+                    chapter: 'Chapter VII',
+                    pos: 'VII / VII · 1 / 1',
+                    titleHTML: '<span class="sans-heavy">권장되는 활동</span><span class="serif-kr">에서</span> <span class="sans-heavy">보장되는 권리</span><span class="serif-kr">로</span>',
+                    summaryHTML: '• 현행 「초·중등교육법」 제17조의 ‘권장·보호’ 규정을 넘어 권리로서 법률에 명문화<br>• 법률 규정 요소: ① 학생자치권의 보호영역, ② 국가 및 학교의 보장의무, ③ 개입의 한계, ④ 권리구제절차<br>• 헌법적 보장 요청과 구체적 입법정책적 대안의 구별',
+                    verbatimHTML: '학생자치는 학교의 교육적 필요에 따라 권장되는 활동에 그치는 것이 아니라, 학생이 주체적으로 행사할 수 있는 권리로서 법률에 명시되어야 한다. 법률에는 학생자치권의 보호영역, 국가 및 학교의 보장의무, 학생자치활동에 대한 개입의 한계 및 권리구제절차를 규정할 필요가 있다.'
+                },
+                {
+                    chapter: 'Epilogue',
+                    pos: 'Epilogue · 1 / 1',
+                    titleHTML: '<span class="sans-heavy">학생자치권</span>',
+                    summaryHTML: '“<span class="sans-heavy">학생</span>은 <span class="sans-bold">장래의 민주시민</span>으로서 <span class="sans-bold">민주주의를 학습하는 존재</span>인 동시에, <span class="sans-heavy">현재 자신이 속한 공동체의 운영에 참여할 권리를 가지는 주체</span>이다.”<br><br>“<span class="sans-heavy">학생자치</span>는 <span class="sans-bold">미래의 민주주의를 위한 교육</span>인 동시에 <span class="sans-heavy">현재의 민주주의를 실현하는 과정</span>이다.”',
+                    verbatimHTML: '“학생은 장래의 민주시민으로서 민주주의를 학습하는 존재인 동시에, 현재 자신이 속한 공동체의 운영에 참여할 권리를 가지는 주체이다.” / “학생자치는 미래의 민주주의를 위한 교육인 동시에 현재의 민주주의를 실현하는 과정이다.”'
+                }
+            ];
+
+            let currentSlideIndex = 0;
+            let showVerbatimInPres = false;
+
+            const enterPresBtn = document.getElementById('enter-presentation-btn');
+            const exitPresBtn = document.getElementById('exit-presentation-btn');
+            const presViewport = document.getElementById('pres-viewport');
+            const presPosIndicator = document.getElementById('pres-position-indicator');
+            const presPrevBtn = document.getElementById('pres-prev-btn');
+            const presNextBtn = document.getElementById('pres-next-btn');
+            const presToggleViewBtn = document.getElementById('pres-toggle-view-btn');
+            const presChapterJump = document.getElementById('pres-chapter-jump');
+
+            slides.forEach((s, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                opt.textContent = `${s.pos} — ${s.chapter}`;
+                presChapterJump.appendChild(opt);
+            });
+
+            function renderPresentationSlide() {
+                const s = slides[currentSlideIndex];
+                presPosIndicator.textContent = s.pos;
+                presChapterJump.value = currentSlideIndex;
+
+                const bodyContent = showVerbatimInPres
+                    ? `<div class="pres-verbatim-text"><div style="font-size:0.85rem; color:#666; margin-bottom:10px;">[연구보고서 원문 발췌]</div>${s.verbatimHTML}</div>`
+                    : `<div class="pres-slide-body">${s.summaryHTML}</div>`;
+
+                presViewport.innerHTML = `
+                    <span class="chapter-roman">${s.chapter.toUpperCase()}</span>
+                    <h2 class="pres-slide-title">${s.titleHTML}</h2>
+                    ${bodyContent}
+                `;
+
+                presToggleViewBtn.innerHTML = showVerbatimInPres
+                    ? '핵심 요약 전환 (<span class="en">V</span>)'
+                    : '원문 보기 전환 (<span class="en">V</span>)';
+            }
+
+            function enterPresentation() {
+                document.body.classList.add('presentation-mode');
+                currentSlideIndex = 0;
+                showVerbatimInPres = false;
+                renderPresentationSlide();
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                }
+            }
+
+            function exitPresentation() {
+                document.body.classList.remove('presentation-mode');
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+            }
+
+            enterPresBtn.addEventListener('click', enterPresentation);
+            exitPresBtn.addEventListener('click', exitPresentation);
+
+            presPrevBtn.addEventListener('click', () => {
+                if (currentSlideIndex > 0) {
+                    currentSlideIndex--;
+                    renderPresentationSlide();
+                }
+            });
+
+            presNextBtn.addEventListener('click', () => {
+                if (currentSlideIndex < slides.length - 1) {
+                    currentSlideIndex++;
+                    renderPresentationSlide();
+                }
+            });
+
+            presToggleViewBtn.addEventListener('click', () => {
+                showVerbatimInPres = !showVerbatimInPres;
+                renderPresentationSlide();
+            });
+
+            presChapterJump.addEventListener('change', (e) => {
+                currentSlideIndex = Number(e.target.value);
+                renderPresentationSlide();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!document.body.classList.contains('presentation-mode')) return;
+
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    e.preventDefault();
+                    if (currentSlideIndex < slides.length - 1) {
+                        currentSlideIndex++;
+                        renderPresentationSlide();
+                    }
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    if (currentSlideIndex > 0) {
+                        currentSlideIndex--;
+                        renderPresentationSlide();
+                    }
+                } else if (e.key === 'Escape') {
+                    exitPresentation();
+                } else if (e.key === 'v' || e.key === 'V') {
+                    showVerbatimInPres = !showVerbatimInPres;
+                    renderPresentationSlide();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
